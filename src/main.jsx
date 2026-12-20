@@ -5,7 +5,7 @@ import App from './App'
 import Admin from './Admin'
 import './index.css'
 
-const Root = window.location.pathname.replace(/\\/+$/, '') === '/admin' ? Admin : App
+const Root = ['/admin', '/admin/'].includes(window.location.pathname) ? Admin : App
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
