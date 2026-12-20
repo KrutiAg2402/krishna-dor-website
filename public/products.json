@@ -52,24 +52,6 @@
     "available": true
   },
   {
-    "id": "pos-4",
-    "name": "Hariyali 💚",
-    "category": "laddu",
-    "description": "A refreshing green and white crochet poshak featuring an elegant leafy design.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-4.png",
-      "/images/laddu-gopal-poshak/pos-4a.png",
-      "/images/laddu-gopal-poshak/pos-4b.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "tags": [],
-    "festivals": [
-      "Teej"
-    ],
-    "price": null,
-    "available": true
-  },
-  {
     "id": "pos-5",
     "name": "Aaradhya ❤️",
     "category": "laddu",
@@ -105,24 +87,6 @@
     "available": true
   },
   {
-    "id": "pos-7",
-    "name": "Utsavi 🪁",
-    "category": "laddu",
-    "description": "A green and ivory crochet poshak with a delicate kite-inspired geometric pattern.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-7.png",
-      "/images/laddu-gopal-poshak/pos-7a.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "tags": [],
-    "festivals": [
-      "Maha Shivratri",
-      "Teej"
-    ],
-    "price": null,
-    "available": true
-  },
-  {
     "id": "pos-8",
     "name": "Swarnika ✨",
     "category": "laddu",
@@ -152,21 +116,6 @@
     "festivals": [
       "Holi"
     ],
-    "price": null,
-    "available": true
-  },
-  {
-    "id": "pos-9",
-    "name": "Raktima",
-    "category": "laddu",
-    "description": "A striking red and ivory crochet design with beautiful floral geometry and delicate detailing.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-9.png",
-      "/images/laddu-gopal-poshak/pos-9a.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "tags": [],
-    "festivals": [],
     "price": null,
     "available": true
   },
@@ -216,20 +165,6 @@
     "available": true
   },
   {
-    "id": "pos-14",
-    "name": "Patang 🪁",
-    "category": "laddu",
-    "description": "A graceful ivory and green crochet design featuring a beautiful leafy pattern.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-14.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "tags": [],
-    "festivals": [],
-    "price": null,
-    "available": true
-  },
-  {
     "id": "pos-16",
     "name": "Kesariya 🧡",
     "category": "laddu",
@@ -253,36 +188,6 @@
     "images": [
       "/images/laddu-gopal-poshak/pos-17.png",
       "/images/laddu-gopal-poshak/pos-17a.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "tags": [],
-    "festivals": [],
-    "price": null,
-    "available": true
-  },
-  {
-    "id": "pos-18",
-    "name": "Gulaab Shwetika 🤍",
-    "category": "laddu",
-    "description": "\tA lovely ivory and red crochet design with contrasting borders and a delicate traditional look.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-18.png",
-      "/images/laddu-gopal-poshak/pos-18a.png",
-      "/images/laddu-gopal-poshak/pos-18b.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "tags": [],
-    "festivals": [],
-    "price": null,
-    "available": true
-  },
-  {
-    "id": "pos-19",
-    "name": "Chandrika",
-    "category": "laddu",
-    "description": "An elegant ivory crochet poshak with a rich purple border and delicate golden embellishments.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-19.png"
     ],
     "tag": "Laddu Gopal Ji",
     "tags": [],
@@ -462,20 +367,6 @@
     "available": true
   },
   {
-    "id": "pos-31",
-    "name": "Chandrika 🤍",
-    "category": "laddu",
-    "description": "\tAn elegant ivory crochet poshak featuring delicate floral motifs and pearl-like embellishments.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-31.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "tags": [],
-    "festivals": [],
-    "price": null,
-    "available": true
-  },
-  {
     "id": "pos-33",
     "name": "Tirangika 🇮🇳",
     "category": "laddu",
@@ -532,22 +423,6 @@
     "tag": "Mata Ji",
     "tags": [],
     "festivals": [],
-    "price": null,
-    "available": true
-  },
-  {
-    "id": "pos-32",
-    "name": "Udaan",
-    "category": "laddu",
-    "description": "A beautiful red and ivory crochet poshak with green accents, golden beadwork and a flower-inspired design.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-32.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "tags": [],
-    "festivals": [
-      "Maha Shivratri"
-    ],
     "price": null,
     "available": true
   },
@@ -778,6 +653,143 @@
     "tag": "Tulsi Maa",
     "tags": [],
     "festivals": [],
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-14",
+    "name": "Patang 🪁",
+    "category": "laddu",
+    "description": "A graceful ivory and green crochet design featuring a beautiful leafy pattern.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-14.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festivals": [
+      "Maha Shivratri"
+    ],
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-32",
+    "name": "Udaan",
+    "category": "laddu",
+    "description": "A beautiful red and ivory crochet poshak with green accents, golden beadwork and a flower-inspired design.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-32.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festivals": [
+      "Makar Sankranti"
+    ],
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-4",
+    "name": "Hariyali 💚",
+    "category": "laddu",
+    "description": "A refreshing green and white crochet poshak featuring an elegant leafy design.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-4.png",
+      "/images/laddu-gopal-poshak/pos-4a.png",
+      "/images/laddu-gopal-poshak/pos-4b.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festivals": [
+      "Teej",
+      "Makar Sankranti"
+    ],
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-7",
+    "name": "Utsavi 🪁",
+    "category": "laddu",
+    "description": "A green and ivory crochet poshak with a delicate kite-inspired geometric pattern.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-7.png",
+      "/images/laddu-gopal-poshak/pos-7a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festivals": [
+      "Maha Shivratri",
+      "Teej",
+      "Makar Sankranti"
+    ],
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-9",
+    "name": "Raktima",
+    "category": "laddu",
+    "description": "A striking red and ivory crochet design with beautiful floral geometry and delicate detailing.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-9.png",
+      "/images/laddu-gopal-poshak/pos-9a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festivals": [
+      "Christmas"
+    ],
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-18",
+    "name": "Gulaab Shwetika 🤍",
+    "category": "laddu",
+    "description": "\tA lovely ivory and red crochet design with contrasting borders and a delicate traditional look.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-18.png",
+      "/images/laddu-gopal-poshak/pos-18a.png",
+      "/images/laddu-gopal-poshak/pos-18b.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festivals": [
+      "Christmas"
+    ],
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-19",
+    "name": "Chandrika",
+    "category": "laddu",
+    "description": "An elegant ivory crochet poshak with a rich purple border and delicate golden embellishments.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-19.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festivals": [
+      "Christmas"
+    ],
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-31",
+    "name": "Chandrika 🤍",
+    "category": "laddu",
+    "description": "\tAn elegant ivory crochet poshak featuring delicate floral motifs and pearl-like embellishments.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-31.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festivals": [
+      "Christmas"
+    ],
     "price": null,
     "available": true
   }
