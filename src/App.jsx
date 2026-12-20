@@ -197,45 +197,22 @@ function App() {
         </div>
       </section>
       <div className="h-3 border-y border-[#b98740]/40 bg-[#efe3ce]"/>
-      <section id="sankranti" className="festival-section scroll-mt-20 px-4 py-10 sm:px-7 sm:py-14">
-        <div className="mx-auto max-w-[1480px]">
-          <div className="festival-rotator" data-festival={festivalBanner === 0 ? 'sankranti' : 'republic'}>
-            {festivalBanner === 0 ? <>
-              <div className="festival-copy">
-                <p className="festival-eyebrow">✦ Festival special · Krishna Dor</p>
-                <h2>Makar <em>Sankranti</em></h2>
-                <p>Little kites, bright marigolds and joyful colours. Dress Laddu Gopal Ji for the warmth of the harvest festival.</p>
-                <button type="button" onClick={() => go('shop')} className="festival-cta">Explore festive poshaks <ArrowRight size={17}/></button>
-              </div>
-              <div className="festival-art festival-art-sankranti" aria-hidden="true">
-                <span className="festival-sun">☼</span><span className="festival-kite kite-one">◇</span><span className="festival-kite kite-two">◇</span>
-                <img src={productById('pos-6').images[0]} alt="" />
-                <span className="festival-art-caption">A season of warmth & joy</span>
-              </div>
-            </> : <>
-              <div className="festival-copy">
-                <p className="festival-eyebrow">✦ Festival special · Krishna Dor</p>
-                <h2>Republic <em>Day</em></h2>
-                <p>Celebrate the spirit of India with a graceful tricolour palette, handmade details and devotion in every stitch.</p>
-                <button type="button" onClick={() => go('shop')} className="festival-cta">Discover the collection <ArrowRight size={17}/></button>
-              </div>
-              <div className="festival-art festival-art-republic" aria-hidden="true">
-                <span className="republic-ribbon ribbon-saffron"/>
-                <span className="republic-ribbon ribbon-white"/>
-                <span className="republic-ribbon ribbon-green"/>
-                <span className="republic-chakra">☸</span>
-                <img src={productById('pos-9').images[0]} alt="" />
-                <span className="festival-art-caption">Crafted with pride in India</span>
-              </div>
-            </>}
+      <section id="sankranti" className="festival-section scroll-mt-20">
+        <div className="festival-showcase" data-festival={festivalBanner === 0 ? 'sankranti' : 'republic'}>
+          <div className="festival-showcase-inner">
+            <div className="festival-showcase-heading">
+              <p className="festival-eyebrow">Festival special</p>
+              {festivalBanner === 0 ? <h2>Makar <em>Sankranti</em></h2> : <h2>Republic <em>Day</em></h2>}
+              <p>{festivalBanner === 0 ? 'From kites to marigolds, four festive poshaks for Laddu Gopal Ji.' : 'Celebrate the spirit of India with handmade poshaks in the colours of our tricolour.'}</p>
+            </div>
+            <div className="festival-showcase-grid">
+              {(festivalBanner === 0 ? ['pos-7','pos-8','pos-9','pos-10'] : ['pos-9','pos-10','pos-11','pos-12']).map((id, i) => productById(id)).filter(Boolean).map((p, i) => <div className="festival-showcase-card" key={p.id}><Card item={p} index={i} saved={saved.has(p.id)} save={save} open={openProduct}/></div>)}
+            </div>
+            <button type="button" onClick={() => go('shop')} className="festival-showcase-link">Explore all designs <ArrowRight size={18}/></button>
             <div className="festival-dots" role="group" aria-label="Choose festival banner">
               <button type="button" onClick={() => setFestivalBanner(0)} aria-label="Show Makar Sankranti banner" aria-pressed={festivalBanner === 0}/>
               <button type="button" onClick={() => setFestivalBanner(1)} aria-label="Show Republic Day banner" aria-pressed={festivalBanner === 1}/>
             </div>
-          </div>
-          <div className="festival-products">
-            <p className="festival-products-label">Made for the moments we celebrate</p>
-            <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">{['pos-6','pos-7','pos-8','pos-9'].map((id, i) => productById(id)).filter(Boolean).map((p, i) => <Card key={p.id} item={p} index={i} saved={saved.has(p.id)} save={save} open={openProduct}/>)}</div>
           </div>
         </div>
       </section>
