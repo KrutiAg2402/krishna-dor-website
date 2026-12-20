@@ -275,3 +275,120 @@ footer { border-top:1px solid var(--kd-line); }
   .mock-hero-controls { bottom: 8px; }
   .mock-hero-spot { bottom: 68px; }
 }
+
+
+/* Responsive layout hardening: fit every section to the viewport */
+html, body, #root {
+  width: 100%;
+  max-width: 100%;
+}
+html, body { overflow-x: clip; }
+body { min-width: 320px; }
+#root, main, section, header, footer { min-width: 0; max-width: 100%; }
+main { overflow: clip; }
+img, svg, video, canvas { max-width: 100%; }
+button, a, p, h1, h2, h3, span { overflow-wrap: anywhere; }
+
+/* Fluid desktop hero: height follows viewport width, with no fixed oversized canvas */
+.mock-hero {
+  width: 100%;
+  height: clamp(390px, 42vw, 680px);
+  min-height: 0;
+  aspect-ratio: 3.2 / 1;
+}
+.mock-hero-copy {
+  width: min(43%, 620px);
+  max-width: calc(100% - 40px);
+  margin-left: clamp(24px, 8vw, 140px);
+  padding-block: clamp(28px, 4vw, 58px) clamp(64px, 6vw, 88px);
+}
+.mock-hero h1 { font-size: clamp(46px, 5.8vw, 96px); }
+.mock-hero-description { font-size: clamp(14px, 1.15vw, 19px); }
+.mock-hero-spot { max-width: 42%; }
+.mock-hero-spot span { white-space: normal; text-align: center; }
+#shop, #sankranti, #story { max-width: 100%; }
+#shop { width: min(88%, 1480px); margin-inline: auto; }
+#shop > div { min-width: 0; }
+#shop [aria-label="Filter designs"] {
+  max-width: 100%;
+  overflow: visible;
+  flex-wrap: wrap;
+  white-space: normal;
+}
+#shop [aria-label="Filter designs"] button { flex: 0 0 auto; }
+#sankranti > div, #story > div, footer > div { width: min(100%, 1480px); }
+
+/* Tablet and compact laptop: switch header to a menu before navigation gets squeezed */
+@media (max-width: 1023px) {
+  header > div {
+    display: flex !important;
+    width: 94% !important;
+    gap: 6px !important;
+  }
+  header > div > button:first-child { display: grid !important; }
+  header nav { display: none !important; }
+  header a[href="#home"] { margin-right: auto !important; min-width: 0; }
+  header > div > div:last-child { flex: 0 0 auto; }
+  .mock-hero {
+    height: auto;
+    min-height: clamp(570px, 82vw, 700px);
+    aspect-ratio: auto;
+  }
+  .mock-hero-copy {
+    width: min(88%, 680px);
+    max-width: 88%;
+    margin-inline: auto;
+    padding: clamp(32px, 5vw, 52px) 0 0;
+  }
+  .mock-hero h1 { font-size: clamp(48px, 8vw, 76px); }
+  .mock-hero-image {
+    inset: auto 5% 64px auto;
+    width: 90%;
+    height: 42%;
+  }
+  .mock-hero-spot { right: 5%; bottom: 72px; max-width: 90%; }
+  .mock-hero-controls { left: 50%; bottom: 10px; transform: translateX(-50%); }
+  #shop { width: 92%; }
+}
+@media (max-width: 600px) {
+  header > div { width: 96% !important; }
+  header a[href="#home"] {
+    font-size: clamp(21px, 6vw, 27px) !important;
+    letter-spacing: -.06em;
+  }
+  header a[href="#home"] img { width: 36px !important; height: 36px !important; }
+  header > div > div:last-child { gap: 0 !important; }
+  .mock-hero {
+    min-height: 620px;
+    padding-bottom: 0;
+  }
+  .mock-hero-copy { width: 92%; max-width: 92%; padding-top: 30px; }
+  .mock-kicker { font-size: 10px; letter-spacing: .14em; gap: 8px; }
+  .mock-kicker svg { width: 20px; height: 20px; }
+  .mock-hero h1 { font-size: clamp(43px, 11vw, 58px); }
+  .mock-hero-description { max-width: 31em; font-size: 14px; }
+  .mock-hero-values { flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+  .mock-hero-image {
+    inset: auto 4% 62px auto;
+    width: 92%;
+    height: 38%;
+    padding: 7px;
+  }
+  .mock-hero-spot { right: 4%; bottom: 68px; }
+  .mock-hero-controls { bottom: 8px; }
+  #shop { width: 92%; padding-inline: 0; }
+  #shop [aria-label="Filter designs"] { gap: 7px; }
+  #shop [aria-label="Filter designs"] button { padding-inline: 11px; }
+  #sankranti { padding-inline: 4%; }
+  #sankranti > div > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #story { padding-inline: 5%; }
+  footer { padding-inline: 5%; }
+}
+@media (max-width: 380px) {
+  header a[href="#home"] { font-size: 20px !important; }
+  header > div > div:last-child > button:first-child { width: 34px; }
+  .mock-hero { min-height: 600px; }
+  .mock-hero h1 { font-size: 42px; }
+  .mock-hero-spot span { padding: 9px 12px; font-size: 11px; }
+  #shop .grid { column-gap: 10px; }
+}
