@@ -129,14 +129,17 @@ function App() {
   const [showAllDesigns, setShowAllDesigns] = useState(false)
   const banner = 0
   const homepageFestivals = Array.isArray(siteSettings.homepageFestivals) && siteSettings.homepageFestivals.length ? siteSettings.homepageFestivals : [siteSettings.homepageFestival || 'Makar Sankranti']
+  const moveFestival = (direction) => {
+    const rail = festivalRailRef.current
+    if (!rail || homepageFestivals.length < 2) return
+    const currentIndex = Math.round(rail.scrollLeft / rail.clientWidth)
+    const nextIndex = (currentIndex + direction + homepageFestivals.length) % homepageFestivals.length
+    rail.scrollTo({ left: nextIndex * rail.clientWidth, behavior: 'smooth' })
+  }
   useEffect(() => {
     if (homepageFestivals.length < 2) return
     const interval = window.setInterval(() => {
-      const rail = festivalRailRef.current
-      if (!rail || document.hidden) return
-      const nextLeft = rail.scrollLeft + rail.clientWidth
-      if (nextLeft >= rail.scrollWidth - 2) rail.scrollTo({ left: 0, behavior: 'smooth' })
-      else rail.scrollBy({ left: rail.clientWidth, behavior: 'smooth' })
+      if (!document.hidden) moveFestival(1)
     }, 8000)
     return () => window.clearInterval(interval)
   }, [homepageFestivals.length])
@@ -231,7 +234,7 @@ function App() {
         </section>
       })}
         </div>
-        {homepageFestivals.length > 1 && <div className="festival-carousel-controls" aria-label="Festival navigation"><div><button type="button" aria-label="Previous festivals" onClick={() => festivalRailRef.current?.scrollBy({ left: -festivalRailRef.current.clientWidth, behavior: 'smooth' })}><ChevronLeft size={20}/></button><button type="button" aria-label="Next festivals" onClick={() => festivalRailRef.current?.scrollBy({ left: festivalRailRef.current.clientWidth, behavior: 'smooth' })}><ChevronRight size={20}/></button></div></div>}
+        {homepageFestivals.length > 1 && <div className="festival-carousel-controls" aria-label="Festival navigation"><div><button type="button" aria-label="Previous festivals" onClick={() => moveFestival(-1)}><ChevronLeft size={20}/></button><button type="button" aria-label="Next festivals" onClick={() => moveFestival(1)}><ChevronRight size={20}/></button></div></div>}
       </div>
       <section id="shop" className="scroll-mt-20 px-4 py-12 sm:px-7 sm:py-16"><div className="mx-auto max-w-[1480px]"><div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#936021]">Handmade with devotion</p><h2 className="mt-2 font-serif text-4xl text-[#0a4743] sm:text-5xl">Our collection</h2></div><div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter designs">{categories.map((c) => <button key={c.id} onClick={() => { setFilter(c.id); setShowAllDesigns(false) }} aria-pressed={filter === c.id} className={'whitespace-nowrap rounded-full border px-4 py-2.5 text-xs font-semibold ' + (filter === c.id ? 'border-[#0a4743] bg-[#0a4743] text-white' : 'border-[#d7cdbd] hover:bg-[#f6eedf]')}>{c.label}</button>)}</div></div><p className="mb-5 border-b border-[#e4dac9] pb-3 text-xs text-[#5f635c]" role="status">Showing {displayed.length} of {visible.length} design{visible.length === 1 ? '' : 's'}</p><div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-7">{displayed.map((p, i) => <Card key={p.id} item={p} index={i} saved={saved.has(p.id)} save={save} open={openProduct}/>)}{!showAllDesigns && visible.length > 10 && <button type="button" onClick={() => setShowAllDesigns(true)} className="group flex min-h-full flex-col items-center justify-center rounded-xl border border-dashed border-[#b98740] bg-[#f8f1e5] px-5 py-10 text-center transition hover:border-[#0a4743] hover:bg-[#f2e7d5]"><span className="grid h-14 w-14 place-items-center rounded-full border border-[#b98740] text-2xl text-[#936021] transition group-hover:border-[#0a4743] group-hover:text-[#0a4743]">＋</span><span className="mt-4 font-serif text-2xl text-[#0a4743]">See more</span><span className="mt-2 text-xs text-[#5f635c]">Explore all {visible.length} designs</span><span className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#936021]">View collection <ArrowRight size={15}/></span></button>}</div><div className="mt-10 flex flex-col items-center rounded-xl bg-[#efe7d4] px-6 py-9 text-center"><Flower2 className="text-[#936021]"/><h3 className="mt-3 font-serif text-3xl text-[#0a4743]">Have a colour <em>in mind?</em></h3><p className="mt-2 max-w-md text-sm text-[#5f635c]">Tell us what you’d like us to make for your deity.</p><a href={whatsapp('Radhe Radhe Krishna Dor! I’d like to discuss a custom crochet poshak in my preferred colours.')} target="_blank" rel="noreferrer" className="mt-4 text-sm font-semibold underline underline-offset-4">Ask on WhatsApp ↗</a></div></div></section>
       <section id="story" className="scroll-mt-20 bg-[#f6eedf] px-5 py-12 sm:py-16"><div className="mx-auto flex max-w-[1100px] flex-col items-center gap-8 md:flex-row md:gap-16"><div className="flex aspect-[1.15] w-full items-center justify-center rounded-t-[130px] rounded-b-xl p-10 md:w-[38%]"><img src={LOGO} alt="Krishna Dor logo" className="max-h-full max-w-full object-contain"/></div><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#936021]">Our story</p><h2 className="mt-3 font-serif text-4xl leading-tight text-[#0a4743] sm:text-5xl">A little thread,<br/><em>a little bhakti.</em></h2><p className="mt-5 max-w-xl text-sm leading-7 text-[#464d43]">At Krishna Dor, we crochet poshaks for the quiet ritual of dressing your Laddu Gopal Ji. Sometimes it starts with a favourite colour. Sometimes it’s the curve of a peacock feather that becomes a border, one tiny loop at a time.</p><p className="mt-3 max-w-xl text-sm leading-7 text-[#464d43]">Tell us the size you need or show us a colour you have in mind. We’ll work out the details together on WhatsApp.</p><button onClick={how} className="mt-4 text-sm font-semibold underline underline-offset-4">How to order ↗</button></div></div></section>
