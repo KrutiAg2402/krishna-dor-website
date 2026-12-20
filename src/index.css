@@ -547,9 +547,9 @@ footer { background: #fffaf2; }
 }
 .festival-rail::-webkit-scrollbar { display: none; }
 .festival-section {
-  flex: 0 0 92%;
+  flex: 0 0 100%;
   min-width: 0;
-  margin-inline: 4%;
+  margin-inline: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   border-top: 1px solid rgba(164,119,55,.28);
@@ -559,7 +559,7 @@ footer { background: #fffaf2; }
 .festival-showcase {
   position: relative;
   overflow: hidden;
-  min-height: 680px;
+  min-height: 580px;
   background-color: #fff4e5;
   background-image: url('/images/banners/Makar Sankranti.png');
   background-position: center top;
