@@ -195,7 +195,14 @@ function App() {
         {homepageFestivals.length > 1 && <div className="festival-carousel-controls" aria-label="Festival navigation"><span>Festival specials</span><div><button type="button" aria-label="Previous festivals" onClick={() => festivalRailRef.current?.scrollBy({ left: -festivalRailRef.current.clientWidth, behavior: 'smooth' })}><ChevronLeft size={20}/></button><button type="button" aria-label="Next festivals" onClick={() => festivalRailRef.current?.scrollBy({ left: festivalRailRef.current.clientWidth, behavior: 'smooth' })}><ChevronRight size={20}/></button></div></div>}
         <div className="festival-rail" ref={festivalRailRef}>
       {homepageFestivals.map((festival, festivalIndex) => {
-        const festivalProducts = products.filter((p) => p.available !== false && (p.festivals?.includes(festival) || p.festival === festival))
+        const festivalProducts = products.filter((p) => {
+          if (p.available === false) return false
+          const assignedFestivals = Array.isArray(p.festivals) ? p.festivals : []
+          const matchesFestival = assignedFestivals.includes(festival) || p.festival === festival
+          // Christmas-tagged designs should also appear in the New Year showcase.
+          const matchesNewYear = festival === 'New Year' && (assignedFestivals.includes('Christmas') || p.festival === 'Christmas')
+          return matchesFestival || matchesNewYear
+        })
         const featuredFestivalProducts = (festivalProducts.length ? festivalProducts : products.filter((p) => p.available !== false && p.tags?.includes('recommended')).slice(0, 4)).slice(0, 4)
         return <section id={festivalIndex === 0 ? 'sankranti' : undefined} className="festival-section scroll-mt-20" key={festival}>
           <div className="festival-showcase" data-festival={festival === 'Republic Day' ? 'republic' : festival === 'Independence Day' ? 'independence' : festival === 'Teej' ? 'teej' : festival === 'Makar Sankranti' ? 'sankranti' : festival === 'Christmas' ? 'christmas' : festival === 'Maha Shivratri' ? 'mahashivratri' : festival === 'Ram Navami' ? 'ramnavami' : festival === 'Navratri' ? 'navratri' : festival === 'Raksha Bandhan' ? 'rakshabandhan' : festival === 'Holi' ? 'holi' : festival === 'New Year' ? 'newyear' : 'other'}>
