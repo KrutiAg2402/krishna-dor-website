@@ -192,7 +192,7 @@ function App() {
       </section>
       <div className="h-3 border-y border-[#b98740]/40 bg-[#efe3ce]"/>
       <div className="festival-carousel">
-        {homepageFestivals.length > 1 && <div className="festival-carousel-controls" aria-label="Festival navigation"><span>Festival specials</span><div><button type="button" aria-label="Previous festivals" onClick={() => festivalRailRef.current?.scrollBy({ left: -festivalRailRef.current.clientWidth, behavior: 'smooth' })}><ChevronLeft size={20}/></button><button type="button" aria-label="Next festivals" onClick={() => festivalRailRef.current?.scrollBy({ left: festivalRailRef.current.clientWidth, behavior: 'smooth' })}><ChevronRight size={20}/></button></div></div>}
+        {homepageFestivals.length > 1 && <div className="festival-carousel-controls" aria-label="Festival navigation"><div><button type="button" aria-label="Previous festivals" onClick={() => festivalRailRef.current?.scrollBy({ left: -festivalRailRef.current.clientWidth, behavior: 'smooth' })}><ChevronLeft size={20}/></button><button type="button" aria-label="Next festivals" onClick={() => festivalRailRef.current?.scrollBy({ left: festivalRailRef.current.clientWidth, behavior: 'smooth' })}><ChevronRight size={20}/></button></div></div>}
         <div className="festival-rail" ref={festivalRailRef}>
       {homepageFestivals.map((festival, festivalIndex) => {
         const festivalProducts = products.filter((p) => {
