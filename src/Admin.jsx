@@ -1,0 +1,83 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowLeft, Download, FileUp, Plus, Search, Trash2, X } from 'lucide-react'
+import { categories } from './data/products'
+
+const emptyProduct = () => ({ id: '', name: '', category: 'laddu', description: '', images: [''], tag: 'Laddu Gopal Ji', price: '', available: true, featured: false })
+const categoryLabel = Object.fromEntries(categories.filter((item) => item.id !== 'all').map((item) => [item.id, item.label]))
+function validateCatalogue(value) {
+  if (!Array.isArray(value)) throw new Error('The JSON file must contain an array of products.')
+  const ids = new Set()
+  return value.map((item, index) => {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error(`Product ${index + 1} must be an object.`)
+    const id = String(item.id || '').trim()
+    if (!id || ids.has(id)) throw new Error(`Product ${index + 1} has a missing or duplicate ID.`)
+    ids.add(id)
+    if (!String(item.name || '').trim()) throw new Error(`Product ${id} needs a name.`)
+    if (!categoryLabel[item.category]) throw new Error(`Product ${id} has an invalid category.`)
+    if (!Array.isArray(item.images) || item.images.length < 1 || item.images.some((image) => typeof image !== 'string' || !image.trim())) throw new Error(`Product ${id} needs at least one image path.`)
+    const price = item.price === '' || item.price == null ? null : Number(item.price)
+    if (price !== null && (!Number.isFinite(price) || price < 0)) throw new Error(`Product ${id} has an invalid price.`)
+    return { id, name: String(item.name).trim(), category: item.category, description: String(item.description || ''), images: item.images.map((image) => image.trim()), tag: String(item.tag || categoryLabel[item.category]), price, available: item.available !== false, featured: item.featured === true }
+  })
+}
+export default function Admin() {
+  const [products, setProducts] = useState([])
+  const [editing, setEditing] = useState(null)
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState('all')
+  const [status, setStatus] = useState('Loading catalogue…')
+  const [error, setError] = useState('')
+  const fileRef = useRef(null)
+  useEffect(() => {
+    fetch('/products.json', { cache: 'no-cache' }).then((response) => { if (!response.ok) throw new Error('Could not load /products.json'); return response.json() }).then((data) => { setProducts(validateCatalogue(data)); setStatus('Catalogue loaded') }).catch((reason) => { setError(reason.message); setStatus('Catalogue could not be loaded') })
+  }, [])
+  const visible = useMemo(() => products.filter((product) => (filter === 'all' || product.category === filter) && (product.name + ' ' + product.id).toLowerCase().includes(query.toLowerCase())), [products, filter, query])
+  const save = (event) => {
+    event.preventDefault()
+    try {
+      const candidate = { ...editing, images: editing.images.map((image) => image.trim()).filter(Boolean), price: editing.price === '' ? null : Number(editing.price) }
+      const checked = validateCatalogue([...products.filter((item) => item.id !== candidate.id), candidate])
+      setProducts(checked)
+      setEditing(null)
+      setError('')
+      setStatus('Changes are ready. Download the JSON and commit it to GitHub.')
+    } catch (reason) { setError(reason.message) }
+  }
+  const download = () => {
+    try {
+      const clean = validateCatalogue(products)
+      const blob = new Blob([JSON.stringify(clean, null, 2) + '\n'], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'products.json'
+      link.click()
+      URL.revokeObjectURL(url)
+      setStatus('products.json downloaded. Replace public/products.json in GitHub and commit the change.')
+      setError('')
+    } catch (reason) { setError(reason.message) }
+  }
+  const importFile = async (file) => {
+    if (!file) return
+    try { const parsed = JSON.parse(await file.text()); setProducts(validateCatalogue(parsed)); setError(''); setStatus('Imported JSON. Review it, then download to export your changes.') }
+    catch (reason) { setError(reason.message); setStatus('Import failed') }
+    if (fileRef.current) fileRef.current.value = ''
+  }
+  const remove = (id) => {
+    if (!window.confirm('Delete this product from the catalogue? Download and commit the JSON to publish the deletion.')) return
+    setProducts((old) => old.filter((item) => item.id !== id))
+    setStatus('Product removed locally. Download the JSON to keep this change.')
+  }
+  return <main className="min-h-screen bg-[#fffaf2] text-[#25423b]">
+    <header className="border-b border-[#d9c39c] bg-[#fffdf8]"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5"><div><a href="/" className="inline-flex items-center gap-2 text-sm text-[#98652b]"><ArrowLeft size={16}/> Storefront</a><h1 className="mt-2 font-serif text-3xl text-[#084b45] sm:text-4xl">Krishna Dor · Product dashboard</h1><p className="mt-1 text-sm text-[#62665d]">Manage catalogue details and export your product JSON.</p></div><div className="flex flex-wrap gap-2"><button onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-2 rounded-lg border border-[#b99a6a] px-4 py-3 text-sm font-semibold"><FileUp size={17}/> Import JSON</button><input ref={fileRef} type="file" accept=".json,application/json" className="hidden" onChange={(event) => importFile(event.target.files?.[0])}/><button onClick={download} className="inline-flex items-center gap-2 rounded-lg bg-[#084b45] px-4 py-3 text-sm font-semibold text-white"><Download size={17}/> Download JSON</button></div></div></header>
+    <div className="mx-auto max-w-6xl px-5 py-6">
+      <section className="mb-6 rounded-xl border border-[#d9c39c] bg-[#f5ecdc] p-4 text-sm leading-6"><b>Local editing workflow:</b> this dashboard changes data in this browser only. It does not write to GitHub or publish changes. After editing, download <code>products.json</code>, replace <code>public/products.json</code> in your repository, and commit/push it. Product photos are still added to the repository separately. This page has no login and must not be treated as a secure private admin system.</section>
+      {error && <p role="alert" className="mb-4 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      <p role="status" className="mb-4 text-sm text-[#62665d]">{status} · {products.length} products</p>
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row"><label className="relative flex-1"><Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#777]"/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products…" className="w-full rounded-lg border border-[#d5c7ad] bg-white py-3 pl-10 pr-3 text-sm"/></label><select value={filter} onChange={(event) => setFilter(event.target.value)} className="rounded-lg border border-[#d5c7ad] bg-white px-3 py-3 text-sm"><option value="all">All categories</option>{categories.filter((item) => item.id !== 'all').map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select><button onClick={() => setEditing({ ...emptyProduct(), id: 'new-' + Date.now() })} className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#084b45] px-4 py-3 text-sm font-semibold text-white"><Plus size={17}/> Add product</button></div>
+      {editing && <form onSubmit={save} className="mb-6 rounded-xl border border-[#c8ad7e] bg-white p-5 shadow-sm"><div className="mb-4 flex items-center justify-between"><h2 className="font-serif text-2xl text-[#084b45]">{products.some((item) => item.id === editing.id) ? 'Edit product' : 'New product'}</h2><button type="button" onClick={() => setEditing(null)} aria-label="Close editor"><X/></button></div><div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold">Product ID<input required value={editing.id} onChange={(event) => setEditing({ ...editing, id: event.target.value.trim() })} className="mt-1 w-full rounded-lg border p-3 font-normal"/></label><label className="text-sm font-semibold">Product name<input required value={editing.name} onChange={(event) => setEditing({ ...editing, name: event.target.value })} className="mt-1 w-full rounded-lg border p-3 font-normal"/></label><label className="text-sm font-semibold">Category<select value={editing.category} onChange={(event) => setEditing({ ...editing, category: event.target.value, tag: categoryLabel[event.target.value] })} className="mt-1 w-full rounded-lg border bg-white p-3 font-normal">{categories.filter((item) => item.id !== 'all').map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label><label className="text-sm font-semibold">Price (₹, optional)<input type="number" min="0" step="1" value={editing.price ?? ''} onChange={(event) => setEditing({ ...editing, price: event.target.value })} placeholder="Leave blank if quote-based" className="mt-1 w-full rounded-lg border p-3 font-normal"/></label><label className="text-sm font-semibold sm:col-span-2">Description<textarea rows="3" value={editing.description} onChange={(event) => setEditing({ ...editing, description: event.target.value })} className="mt-1 w-full rounded-lg border p-3 font-normal"/></label><label className="text-sm font-semibold sm:col-span-2">Image paths (one per line)<textarea required rows="3" value={editing.images.join('\n')} onChange={(event) => setEditing({ ...editing, images: event.target.value.split('\n') })} placeholder="/images/products/example.webp" className="mt-1 w-full rounded-lg border p-3 font-mono text-xs font-normal"/><span className="text-xs font-normal text-[#666]">Upload the image into the repository first, then enter its public path here, for example /images/products/my-poshak.webp.</span></label><label className="text-sm font-semibold">Display label<input value={editing.tag} onChange={(event) => setEditing({ ...editing, tag: event.target.value })} className="mt-1 w-full rounded-lg border p-3 font-normal"/></label><div className="flex flex-wrap items-center gap-5 text-sm"><label className="flex items-center gap-2"><input type="checkbox" checked={editing.available !== false} onChange={(event) => setEditing({ ...editing, available: event.target.checked })}/> Available</label><label className="flex items-center gap-2"><input type="checkbox" checked={editing.featured === true} onChange={(event) => setEditing({ ...editing, featured: event.target.checked })}/> Featured</label></div></div><div className="mt-5 flex justify-end gap-2"><button type="button" onClick={() => setEditing(null)} className="rounded-lg border px-4 py-2 text-sm">Cancel</button><button className="rounded-lg bg-[#084b45] px-5 py-2 text-sm font-semibold text-white">Save product</button></div></form>}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{visible.map((product) => <article key={product.id} className="overflow-hidden rounded-xl border border-[#e0d2b9] bg-white"><div className="flex gap-3 p-3"><img src={product.images[0]} alt="" className="h-24 w-20 rounded-lg bg-[#f5ecdc] object-cover" onError={(event) => { event.currentTarget.style.visibility = 'hidden' }}/><div className="min-w-0 flex-1"><h2 className="font-serif text-xl text-[#084b45]">{product.name}</h2><p className="text-xs text-[#777]">{categoryLabel[product.category]} · {product.id}</p><p className="mt-1 text-xs">{product.available === false ? 'Unavailable' : 'Available'}{product.price != null ? ' · ₹' + product.price : ''}</p><p className="mt-1 line-clamp-2 text-xs text-[#62665d]">{product.description}</p></div></div><div className="flex justify-end gap-2 border-t border-[#eee4d4] p-3"><button onClick={() => setEditing({ ...product, images: [...product.images], price: product.price ?? '' })} className="rounded-md border px-3 py-2 text-xs font-semibold">Edit</button><button onClick={() => remove(product.id)} className="inline-flex items-center gap-1 rounded-md border border-red-200 px-3 py-2 text-xs font-semibold text-red-700"><Trash2 size={14}/> Delete</button></div></article>)}</div>
+      {!visible.length && <p className="rounded-lg border border-dashed p-10 text-center text-sm text-[#666]">No products match this filter.</p>}
+    </div>
+  </main>
+}
