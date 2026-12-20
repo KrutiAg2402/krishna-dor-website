@@ -1,0 +1,700 @@
+[
+  {
+    "id": "pos-1",
+    "name": "Mor Pankh",
+    "category": "laddu",
+    "description": "A circle of peacock feathers in royal blue, green and turquoise. Rows of white pearls follow the crochet out to each scalloped tip.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-1.png",
+      "/images/laddu-gopal-poshak/pos-1a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-2",
+    "name": "Gulab",
+    "category": "laddu",
+    "description": "Raspberry pink and cream form a delicate zigzag around this full, round poshak. A scalloped cream edge finishes the skirt.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-2.png",
+      "/images/laddu-gopal-poshak/pos-2a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-3",
+    "name": "Tulsi",
+    "category": "laddu",
+    "description": "A woollen crochet poshak with a flared skirt, alternating bands of green and cream, and a deep green scalloped border.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-3.png",
+      "/images/laddu-gopal-poshak/pos-3a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-4",
+    "name": "Van Shringar",
+    "category": "laddu",
+    "description": "A mint green dress with a leafy embroidered pattern, framed by a wide green border with gold paisley detailing.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-4.png",
+      "/images/laddu-gopal-poshak/pos-4a.png",
+      "/images/laddu-gopal-poshak/pos-4b.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-5",
+    "name": "Kamal",
+    "category": "laddu",
+    "description": "A round pink poshak with soft yellow stripes and a rippled edge. Ask us about the matching cap shown in the photo.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-5.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-6",
+    "name": "Yamuna",
+    "category": "laddu",
+    "description": "A soft white crochet dress edged in royal blue. Two tiers of ruffles give this small poshak its shape.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-6.png",
+      "/images/laddu-gopal-poshak/pos-6a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-7",
+    "name": "Patang",
+    "category": "laddu",
+    "description": "A little kite for Laddu Gopal Ji. Green crochet traces the ribs of a white patang, right down to its tassel.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-7.png",
+      "/images/laddu-gopal-poshak/pos-7a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-8",
+    "name": "Genda",
+    "category": "laddu",
+    "description": "Loops of marigold-orange yarn open like petals along the edge of this round poshak. A deep brown border outlines each one.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-8.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-9",
+    "name": "Udaan",
+    "category": "laddu",
+    "description": "Rows of little diamonds radiate out into a star. The pointed green border is dotted with tiny white beads.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-9.png",
+      "/images/laddu-gopal-poshak/pos-9a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-10",
+    "name": "Suraj",
+    "category": "laddu",
+    "description": "A sunny yellow band circles a deep red centre, finished with a fine red edge and a bright yellow tie.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-10.png",
+      "/images/laddu-gopal-poshak/pos-10a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-11",
+    "name": "Laddu Gopal Ji Poshak 11",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-11.png",
+      "/images/laddu-gopal-poshak/pos-11a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-12",
+    "name": "Laddu Gopal Ji Poshak 12",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-12.png",
+      "/images/laddu-gopal-poshak/pos-12a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-13",
+    "name": "Laddu Gopal Ji Poshak 13",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-13.png",
+      "/images/laddu-gopal-poshak/pos-13a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-14",
+    "name": "Laddu Gopal Ji Poshak 14",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-14.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-15",
+    "name": "Laddu Gopal Ji Poshak 15",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-15.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-16",
+    "name": "Laddu Gopal Ji Poshak 16",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-16.png",
+      "/images/laddu-gopal-poshak/pos-16a.png",
+      "/images/laddu-gopal-poshak/pos-16b.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-17",
+    "name": "Laddu Gopal Ji Poshak 17",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-17.png",
+      "/images/laddu-gopal-poshak/pos-17a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-18",
+    "name": "Laddu Gopal Ji Poshak 18",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-18.png",
+      "/images/laddu-gopal-poshak/pos-18a.png",
+      "/images/laddu-gopal-poshak/pos-18b.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-19",
+    "name": "Laddu Gopal Ji Poshak 19",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-19.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-20",
+    "name": "Laddu Gopal Ji Poshak 20",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-20.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-21",
+    "name": "Laddu Gopal Ji Poshak 21",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-21.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-22",
+    "name": "Laddu Gopal Ji Poshak 22",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-22.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-23",
+    "name": "Laddu Gopal Ji Poshak 23",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-23.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-24",
+    "name": "Laddu Gopal Ji Poshak 24",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-24.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-25",
+    "name": "Laddu Gopal Ji Poshak 25",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-25.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-26",
+    "name": "Laddu Gopal Ji Poshak 26",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-26.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-27",
+    "name": "Laddu Gopal Ji Poshak 27",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-27.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-28",
+    "name": "Laddu Gopal Ji Poshak 28",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-28.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-29",
+    "name": "Laddu Gopal Ji Poshak 29",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-29.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-30",
+    "name": "Laddu Gopal Ji Poshak 30",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-30.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-31",
+    "name": "Laddu Gopal Ji Poshak 31",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-31.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-32",
+    "name": "Laddu Gopal Ji Poshak 32",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-32.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-33",
+    "name": "Laddu Gopal Ji Poshak 33",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-33.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-34",
+    "name": "Laddu Gopal Ji Poshak 34",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-34.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "pos-35",
+    "name": "Laddu Gopal Ji Poshak 35",
+    "category": "laddu",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-35.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-1",
+    "name": "Mata Ji Poshak 01",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-1.png",
+      "/images/mata-poshak/mpos-1a.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-2",
+    "name": "Mata Ji Poshak 02",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-2.png",
+      "/images/mata-poshak/mpos-2a.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-3",
+    "name": "Mata Ji Poshak 03",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-3.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-4",
+    "name": "Mata Ji Poshak 04",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-4.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-5",
+    "name": "Mata Ji Poshak 05",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-5.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-6",
+    "name": "Mata Ji Poshak 06",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-6.png",
+      "/images/mata-poshak/mpos-6a.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-7",
+    "name": "Mata Ji Poshak 07",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-7.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-8",
+    "name": "Mata Ji Poshak 08",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-8.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-9",
+    "name": "Mata Ji Poshak 09",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-9.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-10",
+    "name": "Mata Ji Poshak 10",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-10.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "mpos-11",
+    "name": "Mata Ji Poshak 11",
+    "category": "mata",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/mata-poshak/mpos-11.png"
+    ],
+    "tag": "Mata Ji",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "jjpos-1",
+    "name": "Jugal Jodi Poshak 01",
+    "category": "jugal",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/jugaljodi-poshak/jjpos-1.png"
+    ],
+    "tag": "Jugal Jodi",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "jjpos-2",
+    "name": "Jugal Jodi Poshak 02",
+    "category": "jugal",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/jugaljodi-poshak/jjpos-2.png",
+      "/images/jugaljodi-poshak/jjpos-2a.png",
+      "/images/jugaljodi-poshak/jjpos-2b.png"
+    ],
+    "tag": "Jugal Jodi",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "tmpos-1",
+    "name": "Tulsi Maa Poshak 01",
+    "category": "tulsi",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/tulsimata-poshak/tmpos-1.png"
+    ],
+    "tag": "Tulsi Maa",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "tmpos-2",
+    "name": "Tulsi Maa Poshak 02",
+    "category": "tulsi",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/tulsimata-poshak/tmpos-2.png"
+    ],
+    "tag": "Tulsi Maa",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "tmpos-3",
+    "name": "Tulsi Maa Poshak 03",
+    "category": "tulsi",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/tulsimata-poshak/tmpos-3.png"
+    ],
+    "tag": "Tulsi Maa",
+    "price": null,
+    "available": true,
+    "featured": false
+  },
+  {
+    "id": "tmpos-4",
+    "name": "Tulsi Maa Poshak 04",
+    "category": "tulsi",
+    "description": "Handmade with care. Enquire on WhatsApp for size, colour and availability.",
+    "images": [
+      "/images/tulsimata-poshak/tmpos-4.png"
+    ],
+    "tag": "Tulsi Maa",
+    "price": null,
+    "available": true,
+    "featured": false
+  }
+]
