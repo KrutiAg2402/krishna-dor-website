@@ -2,12 +2,38 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, Menu, MessageCircle, X, ShoppingBag, Instagram, Flower2, Plus, Minus, Copy, Check, Trash2 } from 'lucide-react'
 import { categories, products } from './data/products'
 
-const PHONE = '917310606676'
+const PHONE = (import.meta.env.VITE_WHATSAPP_NUMBER || '917310606676').replace(/\\D/g, '')
+if (!/^\\d{8,15}$/.test(PHONE)) throw new Error('VITE_WHATSAPP_NUMBER must contain 8–15 digits in international format')
 const WA = 'https://wa.me/' + PHONE
 const LOGO = '/images/brand/0E6BBD3F-099E-4425-B452-C7D647A1C82B_1_105_c.jpeg'
 const sizes = ['0','1','2','3','4','5','6','7','8','9','10','Custom / need guidance']
 const productById = (id) => products.find((p) => p.id === id)
 const whatsapp = (message) => WA + '?text=' + encodeURIComponent(message)
+const validSizes = new Set(sizes)
+const normalizeBag = (value) => {
+  if (!Array.isArray(value)) return []
+  const lines = []
+  for (const item of value) {
+    if (!item || typeof item !== 'object' || !productById(item.id)) continue
+    if (!validSizes.has(item.size)) continue
+    const qty = Number(item.qty)
+    if (!Number.isInteger(qty) || qty < 1 || qty > 99) continue
+    const measure = typeof item.measure === 'string' ? item.measure.trim().slice(0, 500) : ''
+    const colour = typeof item.colour === 'string' ? item.colour.trim().slice(0, 120) : ''
+    if (item.size === 'Custom / need guidance' && !measure) continue
+    const line = { id: item.id, size: item.size, measure: item.size === 'Custom / need guidance' ? measure : '', colour, qty }
+    const match = lines.find((x) => x.id === line.id && x.size === line.size && x.measure === line.measure && x.colour === line.colour)
+    if (match) match.qty = Math.min(99, match.qty + line.qty)
+    else lines.push(line)
+  }
+  return lines
+}
+const readBag = () => {
+  try { return normalizeBag(JSON.parse(localStorage.getItem('kd-bag') || '[]')) } catch { return [] }
+}
+const readNote = () => {
+  try { const value = localStorage.getItem('kd-order-note'); return typeof value === 'string' ? value.slice(0, 300) : '' } catch { return '' }
+}
 
 function SmallButton({ label, onClick, children, className = '' }) {
   return <button type="button" aria-label={label} onClick={onClick} className={'grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-[#f2eadc] ' + className}>{children}</button>
@@ -30,15 +56,45 @@ function Card({ item, saved, save, open, index }) {
 }
 function Modal({ close, children, className = '' }) {
   const closeRef = useRef(close)
+  const dialogRef = useRef(null)
   closeRef.current = close
   useEffect(() => {
-    const previous = document.body.style.overflow
+    const previousOverflow = document.body.style.overflow
+    const previousFocus = document.activeElement
     document.body.style.overflow = 'hidden'
-    const onKey = (e) => { if (e.key === 'Escape') closeRef.current() }
+    const focusable = () => dialogRef.current?.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])') || []
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        closeRef.current()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const elements = [...focusable()]
+      if (!elements.length) {
+        event.preventDefault()
+        dialogRef.current?.focus()
+        return
+      }
+      const first = elements[0]
+      const last = elements[elements.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
     window.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey) }
+    requestAnimationFrame(() => focusable()[0]?.focus() || dialogRef.current?.focus())
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKey)
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus()
+    }
   }, [])
-  return <div className="fixed inset-0 z-[80] flex items-end justify-center bg-[#162421]/55 backdrop-blur-[3px] sm:items-center sm:p-5" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}><section role="dialog" aria-modal="true" className={'relative max-h-[96dvh] w-full overflow-y-auto rounded-t-2xl bg-[#fffcf6] shadow-2xl sm:max-h-[92dvh] sm:rounded-2xl ' + className}>{children}</section></div>
+  return <div className="fixed inset-0 z-[80] flex items-end justify-center bg-[#162421]/55 backdrop-blur-[3px] sm:items-center sm:p-5" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}><section ref={dialogRef} tabIndex={-1} aria-label="Krishna Dor dialog" role="dialog" aria-modal="true" className={'relative max-h-[96dvh] w-full overflow-y-auto rounded-t-2xl bg-[#fffcf6] shadow-2xl sm:max-h-[92dvh] sm:rounded-2xl ' + className}>{children}</section></div>
 }
 function ProductModal({ item, close, add, initial }) {
   const [photo, setPhoto] = useState(0)
@@ -60,15 +116,16 @@ function App() {
   const [filter, setFilter] = useState('all')
   const [banner, setBanner] = useState(0)
   const [saved, setSaved] = useState(() => { try { return new Set(JSON.parse(localStorage.getItem('kd-saved') || '[]')) } catch { return new Set() } })
-  const [bag, setBag] = useState(() => { try { return JSON.parse(localStorage.getItem('kd-bag') || '[]') } catch { return [] } })
+  const [bag, setBag] = useState(readBag)
   const [panel, setPanel] = useState(null)
-  const [note, setNote] = useState('')
+  const [note, setNote] = useState(readNote)
   const [copied, setCopied] = useState(false)
   const [menu, setMenu] = useState(false)
   const visible = useMemo(() => filter === 'all' ? products : products.filter((p) => p.category === filter), [filter])
   const count = bag.reduce((n, x) => n + x.qty, 0)
   useEffect(() => { try { localStorage.setItem('kd-saved', JSON.stringify([...saved])) } catch {} }, [saved])
-  useEffect(() => { try { localStorage.setItem('kd-bag', JSON.stringify(bag)) } catch {} }, [bag])
+  useEffect(() => { try { localStorage.setItem('kd-bag', JSON.stringify(normalizeBag(bag))) } catch {} }, [bag])
+  useEffect(() => { try { localStorage.setItem('kd-order-note', note.slice(0, 300)) } catch {} }, [note])
   const slides = [
     { item: productById('pos-1'), label: 'Radhe Radhe', title: <>Devotion in<br/><em>every stitch.</em></>, copy: 'Hand-crocheted poshaks for Laddu Gopal Ji, Mata Ji, Jugal Jodi and Tulsi Maa, made to order in the colours you love.', action: 'Explore collection', target: 'shop' },
     { item: productById('pos-6'), label: 'Festival special', title: <>Makar<br/><em>Sankranti.</em></>, copy: 'Festive crochet poshaks for Laddu Gopal Ji, made with love for special celebrations.', action: 'See the collection', target: 'sankranti' },
@@ -79,8 +136,16 @@ function App() {
   const openProduct = (item, index = -1) => setPanel({ type: 'product', item, index, initial: index >= 0 ? bag[index] : null })
   const save = (id) => setSaved((old) => { const next = new Set(old); next.has(id) ? next.delete(id) : next.add(id); return next })
   const add = (line, index = -1) => {
-    if (index >= 0) setBag((old) => old.map((x, i) => i === index ? line : x))
-    else setBag((old) => { const next = [...old]; const i = next.findIndex((x) => x.id === line.id && x.size === line.size && x.measure === line.measure && x.colour === line.colour); if (i >= 0) next[i] = { ...next[i], qty: Math.min(99, next[i].qty + line.qty) }; else next.push(line); return next })
+    const normalized = normalizeBag([line])[0]
+    if (!normalized) return
+    setBag((old) => {
+      const next = [...normalizeBag(old)]
+      if (index >= 0 && index < next.length) next.splice(index, 1)
+      const match = next.findIndex((x) => x.id === normalized.id && x.size === normalized.size && x.measure === normalized.measure && x.colour === normalized.colour)
+      if (match >= 0) next[match] = { ...next[match], qty: Math.min(99, next[match].qty + normalized.qty) }
+      else next.push(normalized)
+      return next
+    })
     setPanel({ type: 'bag', message: index >= 0 ? 'Your changes are saved' : 'Added to your bag' })
   }
   const draft = () => 'Radhe Radhe Krishna Dor! 🙏\nI’d like to order the following poshaks:\n\n' + bag.map((x, i) => { const p = productById(x.id); return (i + 1) + '. ' + (p?.name || x.id) + ' – ' + (p?.tag || '') + ' × ' + x.qty + '\nSize: ' + (x.size === 'Custom / need guidance' ? x.measure : x.size) + '\nColour: ' + (x.colour || 'As shown') }).join('\n\n') + (note.trim() ? '\n\nNote: ' + note.trim() : '') + '\n\nCould you confirm the sizes, availability, total price and delivery time? Thank you!'
@@ -105,7 +170,7 @@ function App() {
     {panel?.type === 'product' && <ProductModal key={panel.item.id + ':' + panel.index} item={panel.item} initial={panel.initial} close={close} add={(line) => add(line, panel.index)}/>}
     {panel?.type === 'saved' && <Modal close={close} className="max-w-[530px]"><div className="p-6 sm:p-8"><div className="flex items-center justify-between"><h2 className="font-serif text-3xl text-[#0a4743]">Saved designs</h2><SmallButton label="Close saved designs" onClick={close}><X/></SmallButton></div>{saved.size ? [...saved].map(productById).filter(Boolean).map((p) => <div key={p.id} className="flex items-center gap-3 border-b border-[#e4dac9] py-3"><img src={p.images[0]} alt="" className="h-20 w-16 rounded-lg object-cover"/><div className="min-w-0 flex-1"><p className="font-serif text-xl">{p.name}</p><p className="text-xs">{p.tag}</p><button onClick={() => openProduct(p)} className="text-xs underline">View design</button></div><SmallButton label="Remove saved design" onClick={() => save(p.id)}><Trash2 size={17}/></SmallButton></div>) : <div className="py-12 text-center"><Heart className="mx-auto text-[#936021]"/><h3 className="mt-3 font-serif text-2xl">Keep your favourites here</h3><p className="mt-2 text-sm">Tap the heart on a design to save it while you browse.</p></div>}</div></Modal>}
     {panel?.type === 'bag' && <Modal close={close} className="ml-auto h-[100dvh] max-h-[100dvh] max-w-[470px] rounded-none sm:rounded-l-2xl"><div className="flex min-h-full flex-col"><div className="flex-1 p-5 sm:p-7"><div className="flex items-center justify-between"><h2 className="font-serif text-3xl text-[#0a4743]">My bag ({count})</h2><SmallButton label="Close bag" onClick={close}><X/></SmallButton></div>{panel.message && <p className="mt-2 text-xs" role="status">{panel.message}</p>}{bag.length ? <><div className="mt-5 divide-y divide-[#e4dac9]">{bag.map((x, i) => { const p = productById(x.id); if (!p) return null; return <div key={x.id + x.size + x.colour + i} className="flex gap-3 py-4"><img src={p.images[0]} alt="" className="h-24 w-20 rounded-lg object-cover"/><div className="min-w-0 flex-1"><h3 className="font-serif text-xl">{p.name}</h3><p className="text-xs">{p.tag} · Size {x.size}</p>{x.measure && <p className="text-xs">{x.measure}</p>}<p className="text-xs">Colour: {x.colour || 'As shown'}</p><div className="mt-2 flex flex-wrap items-center gap-2"><div className="flex items-center rounded border"><button disabled={x.qty <= 1} onClick={() => update(i, { qty: x.qty - 1 })} className="p-1.5 disabled:opacity-30" aria-label="Decrease quantity"><Minus size={14}/></button><span className="min-w-6 text-center text-xs">{x.qty}</span><button disabled={x.qty >= 99} onClick={() => update(i, { qty: x.qty + 1 })} className="p-1.5 disabled:opacity-30" aria-label="Increase quantity"><Plus size={14}/></button></div><button onClick={() => openProduct(p, i)} className="px-1 text-xs underline">Edit</button><button onClick={() => setBag((old) => old.filter((_, j) => j !== i))} className="px-1 text-xs text-[#994516] underline">Remove</button></div></div></div> })}</div><label className="mt-3 block text-sm font-semibold">Note for the maker (optional)<textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={300} placeholder="A special date, a matching colour…" className="mt-1 w-full rounded-lg border border-[#b7b3a8] bg-white p-3 text-sm font-normal"/></label><p className="mt-3 text-xs text-[#5f635c]">We’ll confirm availability, price and delivery in chat. No payment is taken here.</p></> : <div className="py-16 text-center"><ShoppingBag className="mx-auto text-[#936021]"/><h3 className="mt-3 font-serif text-2xl">Your bag is empty</h3><p className="mt-2 text-sm">Choose a poshak and add it here when you’re ready.</p><button onClick={() => { close(); go('shop') }} className="mt-5 rounded-lg bg-[#0a4743] px-5 py-3 text-sm font-semibold text-white">Explore collection</button></div>}</div>{bag.length > 0 && <div className="sticky bottom-0 border-t border-[#e4dac9] bg-[#fffcf6] p-5"><button onClick={() => setPanel({ type: 'review' })} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#116543] px-4 py-3 text-sm font-semibold text-white"><MessageCircle size={17}/> Order on WhatsApp</button><p className="mt-2 text-center text-xs">Preview your message before opening WhatsApp.</p><button onClick={close} className="mt-2 block w-full py-2 text-sm underline">Continue browsing</button></div>}</div></Modal>}
-    {panel?.type === 'review' && <Modal close={close} className="max-w-[530px]"><div className="p-6 sm:p-8"><div className="flex items-center justify-between"><h2 className="font-serif text-3xl text-[#0a4743]">Your message</h2><SmallButton label="Close message" onClick={close}><X/></SmallButton></div><p className="mt-2 text-xs">To Krishna Dor · +91 73106 06676</p><pre className="my-5 whitespace-pre-wrap break-words rounded-2xl bg-[#e4f1e5] p-4 text-sm leading-6">{draft()}</pre><button onClick={async () => { try { await navigator.clipboard.writeText(draft()); setCopied(true) } catch { setCopied(false) }} } className="mb-4 inline-flex items-center gap-2 text-sm underline">{copied ? <Check size={16}/> : <Copy size={16}/>} {copied ? 'Message copied' : 'Copy message'}</button><a href={whatsapp(draft())} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#116543] px-4 py-3 text-sm font-semibold text-white"><MessageCircle size={17}/> Open WhatsApp</a><button onClick={() => setPanel({ type: 'bag' })} className="mt-3 block w-full text-sm underline">Edit bag</button></div></Modal>}
+    {panel?.type === 'review' && <Modal close={close} className="max-w-[530px]"><div className="p-6 sm:p-8"><div className="flex items-center justify-between"><h2 className="font-serif text-3xl text-[#0a4743]">Your message</h2><SmallButton label="Close message" onClick={close}><X/></SmallButton></div><p className="mt-2 text-xs">To Krishna Dor · +{PHONE}</p><pre className="my-5 whitespace-pre-wrap break-words rounded-2xl bg-[#e4f1e5] p-4 text-sm leading-6">{draft()}</pre><button onClick={async () => { try { await navigator.clipboard.writeText(draft()); setCopied(true) } catch { setCopied(false) }} } className="mb-4 inline-flex items-center gap-2 text-sm underline">{copied ? <Check size={16}/> : <Copy size={16}/>} {copied ? 'Message copied' : 'Copy message'}</button><a href={whatsapp(draft())} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#116543] px-4 py-3 text-sm font-semibold text-white"><MessageCircle size={17}/> Open WhatsApp</a><button onClick={() => setPanel({ type: 'bag' })} className="mt-3 block w-full text-sm underline">Edit bag</button></div></Modal>}
     {panel?.type === 'how' && <Modal close={close} className="max-w-[530px]"><div className="p-6 sm:p-8"><div className="flex items-center justify-between"><h2 className="font-serif text-3xl text-[#0a4743]">How to order</h2><SmallButton label="Close how to order" onClick={close}><X/></SmallButton></div><ol className="my-6 grid gap-5">{[['Choose a poshak','Open a design to see its photos. Select a size or ask for help, and tell us if you’d like different colours.'],['Add it to your bag','Add as many pieces as you like. You can change sizes, colours and quantities in your bag.'],['Chat with Krishna Dor','Review your message, then open WhatsApp and tap Send. We’ll confirm the price, fit and delivery directly with you.']].map(([title, text], i) => <li key={title} className="flex gap-4"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f6eedf] text-sm font-semibold text-[#936021]">{i + 1}</span><div><h3 className="font-serif text-xl text-[#0a4743]">{title}</h3><p className="mt-1 text-sm leading-6 text-[#5f635c]">{text}</p></div></li>)}</ol><button onClick={() => { close(); go('shop') }} className="w-full rounded-lg bg-[#0a4743] px-5 py-3 text-sm font-semibold text-white">Explore collection</button></div></Modal>}
   </div>
 }
