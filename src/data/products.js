@@ -1,68 +1,41 @@
+const ladduVariants = {
+  1: ['a'], 2: ['a'], 3: ['a'], 4: ['a', 'b'], 6: ['a'], 7: ['a'],
+  9: ['a'], 10: ['a'], 11: ['a'], 12: ['a'], 13: ['a'],
+  16: ['a', 'b'], 17: ['a'], 18: ['a', 'b'],
+}
+const mataVariants = { 1: ['a'], 2: ['a'], 6: ['a'] }
+const jugalVariants = { 2: ['a', 'b'] }
+
+function makeProducts({ prefix, folder, count, variants = {}, category, label }) {
+  return Array.from({ length: count }, (_, index) => {
+    const number = index + 1
+    const stem = `${prefix}-${number}`
+    const suffixes = variants[number] || []
+    return {
+      id: stem,
+      name: `${label} Poshak ${String(number).padStart(2, '0')}`,
+      category,
+      description: 'Handmade with care. Enquire on WhatsApp for size, colour and availability.',
+      images: [
+        `/images/${folder}/${stem}.png`,
+        ...suffixes.map((suffix) => `/images/${folder}/${stem}${suffix}.png`),
+      ],
+      tag: label,
+    }
+  })
+}
+
 export const categories = [
-  { id: 'all', label: 'All dresses' },
+  { id: 'all', label: 'All designs' },
   { id: 'laddu', label: 'Laddu Gopal Ji' },
   { id: 'mata', label: 'Mata Ji' },
+  { id: 'jugal', label: 'Jugal Jodi' },
+  { id: 'tulsi', label: 'Tulsi Maa' },
 ]
 
-// Each product is one design. Use images[] for alternate views of that same dress.
 export const products = [
-  {
-    id: 'poshak-1',
-    name: 'Handmade Crochet Poshak',
-    category: 'laddu',
-    description: 'A lovingly handmade crochet dress, shown from two views.',
-    images: [
-      '/images/laddu-gopal-poshak/pos-1.png',
-      '/images/laddu-gopal-poshak/pos-1a.png',
-    ],
-    tag: 'Laddu Gopal Ji',
-  },
-  {
-    id: 'green-cream-crochet-poshak',
-    name: 'Green & Cream Crochet Poshak',
-    category: 'laddu',
-    description: 'A two-tone woollen crochet dress with a contrasting green border.',
-    images: ['/images/laddu-gopal-poshak/6678ACD9-ED93-42ED-BE51-9C5881D68DC6_4_5005_c.jpeg'],
-    tag: 'Laddu Gopal Ji',
-  },
-  {
-    id: 'pink-cream-crochet-poshak',
-    name: 'Pink & Cream Crochet Poshak',
-    category: 'laddu',
-    description: 'A bright pink and cream handmade crochet design.',
-    images: ['/images/laddu-gopal-poshak/81AA5557-FA12-45F6-A8C8-E0E60FECDE32_1_105_c.jpeg'],
-    tag: 'Laddu Gopal Ji',
-  },
-  {
-    id: 'green-white-crochet-dress',
-    name: 'Green & White Crochet Dress',
-    category: 'laddu',
-    description: 'A cheerful green and white woollen crochet combination.',
-    images: ['/images/laddu-gopal-poshak/00E0C880-2A9D-4C3D-BD2D-23B2BB068E5D_1_105_c.jpeg'],
-    tag: 'Laddu Gopal Ji',
-  },
-  {
-    id: 'blue-white-crochet-poshak',
-    name: 'Blue & White Crochet Poshak',
-    category: 'laddu',
-    description: 'A soft white crochet design finished with royal-blue edging.',
-    images: ['/images/laddu-gopal-poshak/3771461E-1AD9-423C-B59D-0857A098C4B7_4_5005_c.jpeg'],
-    tag: 'Laddu Gopal Ji',
-  },
-  {
-    id: 'pink-yellow-crochet-poshak',
-    name: 'Pink & Yellow Crochet Poshak',
-    category: 'laddu',
-    description: 'A playful two-colour crochet design in pink and yellow.',
-    images: ['/images/laddu-gopal-poshak/481F279A-E979-4EDF-86D7-55B56CB561D7_4_5005_c.jpeg'],
-    tag: 'Laddu Gopal Ji',
-  },
-  {
-    id: 'mata-ji-dress',
-    name: 'Mata Ji Dress',
-    category: 'mata',
-    description: 'A decorative dress from the Mata Ji collection. Enquire for details.',
-    images: ['/images/laddu-gopal-poshak/DFEC483F-411B-48EC-A776-BC9943B09778.jpeg'],
-    tag: 'Mata Ji',
-  },
+  ...makeProducts({ prefix: 'pos', folder: 'laddu-gopal-poshak', count: 35, variants: ladduVariants, category: 'laddu', label: 'Laddu Gopal Ji' }),
+  ...makeProducts({ prefix: 'mpos', folder: 'mata-poshak', count: 11, variants: mataVariants, category: 'mata', label: 'Mata Ji' }),
+  ...makeProducts({ prefix: 'jjpos', folder: 'jugaljodi-poshak', count: 2, variants: jugalVariants, category: 'jugal', label: 'Jugal Jodi' }),
+  ...makeProducts({ prefix: 'tmpos', folder: 'tulsimata-poshak', count: 4, category: 'tulsi', label: 'Tulsi Maa' }),
 ]
