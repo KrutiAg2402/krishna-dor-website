@@ -117,6 +117,7 @@ function ProductModal({ item, close, add, initial }) {
 function App() {
   const [products, setProducts] = useState([])
   const [catalogueError, setCatalogueError] = useState('')
+  const [siteSettings, setSiteSettings] = useState({ homepageFestival: 'Makar Sankranti' })
   const productById = (id) => products.find((p) => p.id === id)
   useEffect(() => {
     let active = true
@@ -126,7 +127,10 @@ function App() {
   const [filter, setFilter] = useState('laddu')
   const [showAllDesigns, setShowAllDesigns] = useState(false)
   const banner = 0
-  const [festivalBanner, setFestivalBanner] = useState(0)
+  const festival = siteSettings.homepageFestival || 'Makar Sankranti'
+  const festivalProducts = products.filter((p) => p.available !== false && p.festival === festival)
+  const fallbackIds = festival === 'Republic Day' ? ['pos-9','pos-10','pos-11','pos-12'] : ['pos-7','pos-8','pos-9','pos-10']
+  const featuredFestivalProducts = (festivalProducts.length ? festivalProducts : fallbackIds.map(productById).filter(Boolean)).slice(0, 4)
   const [saved, setSaved] = useState(() => { try { return new Set(JSON.parse(localStorage.getItem('kd-saved') || '[]')) } catch { return new Set() } })
   const [bag, setBag] = useState(readBag)
   const [panel, setPanel] = useState(null)
@@ -137,8 +141,9 @@ function App() {
   const displayed = showAllDesigns ? visible : visible.slice(0, 10)
   const count = bag.reduce((n, x) => n + x.qty, 0)
   useEffect(() => {
-    const timer = window.setInterval(() => setFestivalBanner((current) => (current + 1) % 2), 10000)
-    return () => window.clearInterval(timer)
+    let active = true
+    fetch('/site-settings.json', { cache: 'no-cache' }).then((response) => { if (!response.ok) throw new Error('Could not load site settings'); return response.json() }).then((settings) => { if (active && typeof settings.homepageFestival === 'string') setSiteSettings(settings) }).catch(() => {})
+    return () => { active = false }
   }, [])
   useEffect(() => { if (products.length) setBag((old) => normalizeBag(old, products)) }, [products])
   useEffect(() => { try { localStorage.setItem('kd-saved', JSON.stringify([...saved])) } catch {} }, [saved])
@@ -189,21 +194,17 @@ function App() {
       </section>
       <div className="h-3 border-y border-[#b98740]/40 bg-[#efe3ce]"/>
       <section id="sankranti" className="festival-section scroll-mt-20">
-        <div className="festival-showcase" data-festival={festivalBanner === 0 ? 'sankranti' : 'republic'}>
+        <div className="festival-showcase" data-festival={festival === 'Republic Day' ? 'republic' : 'sankranti'}>
           <div className="festival-showcase-inner">
             <div className="festival-showcase-heading">
               <p className="festival-eyebrow">Festival special</p>
-              {festivalBanner === 0 ? <h2>Makar <em>Sankranti</em></h2> : <h2>Republic <em>Day</em></h2>}
-              <p>{festivalBanner === 0 ? 'From kites to marigolds, four festive poshaks for Laddu Gopal Ji.' : 'Celebrate the spirit of India with handmade poshaks in the colours of our tricolour.'}</p>
+              <h2>{festival}</h2>
+              <p>{festival === 'Makar Sankranti' ? 'From kites to marigolds, festive poshaks for Laddu Gopal Ji.' : festival === 'Republic Day' ? 'Celebrate the spirit of India with handmade poshaks in the colours of our tricolour.' : 'Celebrate the occasion with handmade crochet creations from Krishna Dor.'}</p>
             </div>
             <div className="festival-showcase-grid">
-              {(festivalBanner === 0 ? ['pos-7','pos-8','pos-9','pos-10'] : ['pos-9','pos-10','pos-11','pos-12']).map((id, i) => productById(id)).filter(Boolean).map((p, i) => <div className="festival-showcase-card" key={p.id}><Card item={p} index={i} saved={saved.has(p.id)} save={save} open={openProduct}/></div>)}
+              {featuredFestivalProducts.map((p, i) => <div className="festival-showcase-card" key={p.id}><Card item={p} index={i} saved={saved.has(p.id)} save={save} open={openProduct}/></div>)}
             </div>
             <button type="button" onClick={() => go('shop')} className="festival-showcase-link">Explore all designs <ArrowRight size={18}/></button>
-            <div className="festival-dots" role="group" aria-label="Choose festival banner">
-              <button type="button" onClick={() => setFestivalBanner(0)} aria-label="Show Makar Sankranti banner" aria-pressed={festivalBanner === 0}/>
-              <button type="button" onClick={() => setFestivalBanner(1)} aria-label="Show Republic Day banner" aria-pressed={festivalBanner === 1}/>
-            </div>
           </div>
         </div>
       </section>
