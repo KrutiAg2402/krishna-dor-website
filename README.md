@@ -59,4 +59,4 @@ The storefront loads product data at runtime from `public/products.json`. Produc
 
 You can also import an existing `products.json` into the dashboard before editing. The dashboard runs entirely in the browser: edits are not persisted to GitHub automatically, and its `/admin` route has no authentication. Use it locally on a trusted computer; do not treat the deployed route as a private or secure admin panel. Never add a GitHub token or other secret to frontend code.
 
-Product records support `id`, `name`, `category`, `description`, `images`, `tag`, optional numeric `price`, `available`, and `featured`.
+Product records support `id`, `name`, `category`, `description`, `images`, `tag`, optional numeric `price`, `available`, and `tags`. The `tags` array currently accepts `recommended` and `festival`; either or both can be selected in the dashboard. These labels are displayed on storefront product cards.
