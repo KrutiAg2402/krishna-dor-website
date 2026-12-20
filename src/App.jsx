@@ -1,20 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, Menu, MessageCircle, X, ShoppingBag, Instagram, Flower2, Plus, Minus, Copy, Check, Trash2 } from 'lucide-react'
-import { categories, products } from './data/products'
+import { categories } from './data/products'
 
 const PHONE = (import.meta.env.VITE_WHATSAPP_NUMBER || '917310606676').replace(/\D/g, '')
 if (!/^\d{8,15}$/.test(PHONE)) throw new Error('VITE_WHATSAPP_NUMBER must contain 8–15 digits in international format')
 const WA = 'https://wa.me/' + PHONE
 const LOGO = '/images/brand/0E6BBD3F-099E-4425-B452-C7D647A1C82B_1_105_c.jpeg'
 const sizes = ['0','1','2','3','4','5','6','7','8','9','10','Custom / need guidance']
-const productById = (id) => products.find((p) => p.id === id)
 const whatsapp = (message) => WA + '?text=' + encodeURIComponent(message)
 const validSizes = new Set(sizes)
-const normalizeBag = (value) => {
+const normalizeBag = (value, productList = []) => {
   if (!Array.isArray(value)) return []
   const lines = []
   for (const item of value) {
-    if (!item || typeof item !== 'object' || !productById(item.id)) continue
+    if (!item || typeof item !== 'object' || !productList.some((product) => product.id === item.id)) continue
     if (!validSizes.has(item.size)) continue
     const qty = Number(item.qty)
     if (!Number.isInteger(qty) || qty < 1 || qty > 99) continue
@@ -29,7 +28,7 @@ const normalizeBag = (value) => {
   return lines
 }
 const readBag = () => {
-  try { return normalizeBag(JSON.parse(localStorage.getItem('kd-bag') || '[]')) } catch { return [] }
+  try { const value = JSON.parse(localStorage.getItem('kd-bag') || '[]'); return Array.isArray(value) ? value : [] } catch { return [] }
 }
 const readNote = () => {
   try { const value = localStorage.getItem('kd-order-note'); return typeof value === 'string' ? value.slice(0, 300) : '' } catch { return '' }
@@ -116,6 +115,14 @@ function ProductModal({ item, close, add, initial }) {
     </div></div></Modal>
 }
 function App() {
+  const [products, setProducts] = useState([])
+  const [catalogueError, setCatalogueError] = useState('')
+  const productById = (id) => products.find((p) => p.id === id)
+  useEffect(() => {
+    let active = true
+    fetch('/products.json', { cache: 'no-cache' }).then((response) => { if (!response.ok) throw new Error('Could not load the product catalogue'); return response.json() }).then((data) => { if (!Array.isArray(data)) throw new Error('Product catalogue must be a JSON array'); if (active) setProducts(data) }).catch((error) => { if (active) setCatalogueError(error.message) })
+    return () => { active = false }
+  }, [])
   const [filter, setFilter] = useState('all')
   const [showAllDesigns, setShowAllDesigns] = useState(false)
   const [banner, setBanner] = useState(0)
@@ -126,13 +133,14 @@ function App() {
   const [note, setNote] = useState(readNote)
   const [copied, setCopied] = useState(false)
   const [menu, setMenu] = useState(false)
-  const visible = useMemo(() => filter === 'all' ? products : products.filter((p) => p.category === filter), [filter])
+  const visible = useMemo(() => { const available = products.filter((p) => p.available !== false); return filter === 'all' ? available : available.filter((p) => p.category === filter) }, [filter, products])
   const displayed = showAllDesigns ? visible : visible.slice(0, 10)
   const count = bag.reduce((n, x) => n + x.qty, 0)
   useEffect(() => {
     const timer = window.setInterval(() => setFestivalBanner((current) => (current + 1) % 2), 5000)
     return () => window.clearInterval(timer)
   }, [])
+  useEffect(() => { if (products.length) setBag((old) => normalizeBag(old, products)) }, [products])
   useEffect(() => { try { localStorage.setItem('kd-saved', JSON.stringify([...saved])) } catch {} }, [saved])
   useEffect(() => { try { localStorage.setItem('kd-bag', JSON.stringify(normalizeBag(bag))) } catch {} }, [bag])
   useEffect(() => { try { localStorage.setItem('kd-order-note', note.slice(0, 300)) } catch {} }, [note])
@@ -146,10 +154,10 @@ function App() {
   const openProduct = (item, index = -1) => setPanel({ type: 'product', item, index, initial: index >= 0 ? bag[index] : null })
   const save = (id) => setSaved((old) => { const next = new Set(old); next.has(id) ? next.delete(id) : next.add(id); return next })
   const add = (line, index = -1) => {
-    const normalized = normalizeBag([line])[0]
+    const normalized = normalizeBag([line], products)[0]
     if (!normalized) return
     setBag((old) => {
-      const next = [...normalizeBag(old)]
+      const next = [...normalizeBag(old, products)]
       if (index >= 0 && index < next.length) next.splice(index, 1)
       const match = next.findIndex((x) => x.id === normalized.id && x.size === normalized.size && x.measure === normalized.measure && x.colour === normalized.colour)
       if (match >= 0) next[match] = { ...next[match], qty: Math.min(99, next[match].qty + normalized.qty) }
@@ -163,6 +171,7 @@ function App() {
   const how = () => setPanel({ type: 'how' })
   const review = () => setPanel({ type: 'review' })
   const update = (index, patch) => setBag((old) => old.map((x, i) => i === index ? { ...x, ...patch } : x))
+  if (!products.length) return <main className="grid min-h-screen place-items-center bg-[#fffcf6] px-6 text-center text-[#163d38]"><div><h1 className="font-serif text-4xl">Krishna Dor</h1><p className="mt-3 text-sm">{catalogueError || 'Loading our handmade collection…'}</p>{catalogueError && <p className="mt-2 text-xs">Please try again later or contact the store.</p>}</div></main>
   return <div className="min-h-screen bg-[#fffcf6] text-[#163d38]">
     <Header count={count} saved={saved.size} bagClick={() => setPanel({ type: 'bag' })} savedClick={() => setPanel({ type: 'saved' })} howClick={how} menuClick={() => setMenu(true)}/>
     {menu && <Modal close={() => setMenu(false)} className="max-w-md"><div className="p-7"><div className="mb-5 flex items-center justify-between"><h2 className="font-serif text-3xl text-[#0a4743]">Krishna Dor</h2><SmallButton label="Close menu" onClick={() => setMenu(false)}><X/></SmallButton></div>{[['sankranti','Makar Sankranti'],['shop','Collection'],['story','Our story']].map(([id, label]) => <button key={id} onClick={() => go(id)} className="block w-full border-b border-[#e4dac9] py-4 text-left font-serif text-2xl">{label}</button>)}<button onClick={() => { setMenu(false); how() }} className="block w-full py-4 text-left font-serif text-2xl">How to order</button></div></Modal>}
