@@ -13,11 +13,11 @@ function SmallButton({ label, onClick, children, className = '' }) {
 }
 function Header({ count, saved, bagClick, savedClick, howClick, menuClick }) {
   return <header className="sticky top-0 z-40 border-b border-[#a8844f]/20 bg-[#fffcf6]/95 backdrop-blur">
-    <div className="mx-auto flex h-[68px] w-[92%] max-w-[1480px] items-center gap-2 sm:h-[78px]">
-      <SmallButton label="Open menu" onClick={menuClick} className="md:hidden"><Menu/></SmallButton>
-      <a href="#home" className="mr-auto flex items-center gap-2 font-serif text-[27px] font-semibold text-[#0a4743] sm:text-[34px]"><img src={LOGO} alt="" className="h-10 w-10 object-contain sm:h-12 sm:w-12"/>Krishna <i className="font-normal text-[#936021]">Dor</i></a>
-      <nav className="hidden items-center gap-7 text-sm font-semibold md:flex"><a href="#sankranti">Festival special</a><a href="#shop">Collection</a><a href="#story">Our story</a><button onClick={howClick}>How to order</button></nav>
-      <div className="flex items-center gap-1"><SmallButton label={'Saved designs, ' + saved} onClick={savedClick}><Heart className={saved ? 'fill-[#ac4744] text-[#ac4744]' : ''}/></SmallButton><button onClick={bagClick} className="flex h-10 items-center gap-2 rounded-full px-2 text-sm font-semibold hover:bg-[#f2eadc]"><ShoppingBag/><span className="hidden sm:inline">My bag</span><span className="rounded-full bg-[#0a4743] px-2 py-0.5 text-xs text-white">{count}</span></button></div>
+    <div className="mx-auto flex h-[65px] w-[95%] max-w-[1480px] items-center justify-between md:grid md:h-[82px] md:w-[88%] md:grid-cols-[1fr_auto_1fr]">
+      <SmallButton label="Open menu" onClick={menuClick} className="h-[37px] w-[37px] md:hidden"><Menu/></SmallButton>
+      <a href="#home" className="mr-auto flex w-max shrink-0 items-center gap-[6px] whitespace-nowrap font-serif text-[28px] font-semibold leading-none tracking-[-.05em] text-[#0a4743] md:mr-0 md:gap-[9px] md:text-[36px]"><img src={LOGO} alt="" className="h-[43px] w-[43px] object-contain mix-blend-multiply md:h-[57px] md:w-[57px]"/>Krishna <i className="font-normal text-[#936021]">Dor</i></a>
+      <nav className="hidden items-center gap-[clamp(20px,3vw,54px)] text-sm font-semibold md:flex"><a className="py-3" href="#sankranti">Festival special</a><a className="py-3" href="#shop">Collection</a><a className="py-3" href="#story">Our story</a><button className="py-3" onClick={howClick}>How to order</button></nav>
+      <div className="flex items-center gap-0 md:justify-self-end md:gap-[18px]"><SmallButton label={'Saved designs, ' + saved} onClick={savedClick} className="h-10 w-10"><Heart className={saved ? 'fill-[#ac4744] text-[#ac4744]' : ''}/></SmallButton><button onClick={bagClick} className="relative flex h-10 min-h-10 items-center gap-[9px] rounded-full px-2 text-sm font-semibold hover:bg-[#f2eadc]"><ShoppingBag/><span className="hidden sm:inline">My bag</span><span className="rounded-full bg-[#0a4743] px-2 py-0.5 text-xs text-white">{count}</span></button></div>
     </div>
   </header>
 }
