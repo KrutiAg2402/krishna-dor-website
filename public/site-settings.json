@@ -1,3 +1,5 @@
 {
-  "homepageFestival": "Makar Sankranti"
+  "homepageFestivals": [
+    "Makar Sankranti"
+  ]
 }
