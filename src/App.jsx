@@ -140,7 +140,7 @@ function App() {
     if (homepageFestivals.length < 2) return
     const interval = window.setInterval(() => {
       if (!document.hidden) moveFestival(1)
-    }, 8000)
+    }, 20000)
     return () => window.clearInterval(interval)
   }, [homepageFestivals.length])
   const [saved, setSaved] = useState(() => { try { return new Set(JSON.parse(localStorage.getItem('kd-saved') || '[]')) } catch { return new Set() } })
