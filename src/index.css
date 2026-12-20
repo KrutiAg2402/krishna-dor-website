@@ -658,6 +658,20 @@ footer { background: #fffaf2; }
   width: 25px;
   background: #084b45;
 }
+@keyframes festival-slide-in-right {
+  from { opacity: .45; transform: translateX(52px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes festival-slide-in-left {
+  from { opacity: .45; transform: translateX(-52px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.festival-showcase[data-festival="sankranti"] .festival-showcase-inner {
+  animation: festival-slide-in-left .48s cubic-bezier(.22,.7,.25,1) both;
+}
+.festival-showcase[data-festival="republic"] .festival-showcase-inner {
+  animation: festival-slide-in-right .48s cubic-bezier(.22,.7,.25,1) both;
+}
 @media (max-width: 760px) {
   .festival-showcase { min-height: auto; background-position: center top; }
   .festival-showcase-inner { width: min(100% - 28px, 620px); padding: 55px 0 38px; }
@@ -676,5 +690,6 @@ footer { background: #fffaf2; }
   .festival-showcase-card article > button:first-child > span:nth-child(3) { font-size: 21px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .festival-showcase-inner { animation: none !important; }
   .festival-showcase-card img { transition: none !important; }
 }
