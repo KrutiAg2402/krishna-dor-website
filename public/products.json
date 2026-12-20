@@ -657,22 +657,6 @@
     "available": true
   },
   {
-    "id": "pos-14",
-    "name": "Patang 🪁",
-    "category": "laddu",
-    "description": "A graceful ivory and green crochet design featuring a beautiful leafy pattern.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-14.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "tags": [],
-    "festivals": [
-      "Maha Shivratri"
-    ],
-    "price": null,
-    "available": true
-  },
-  {
     "id": "pos-32",
     "name": "Udaan",
     "category": "laddu",
@@ -789,6 +773,23 @@
     "tags": [],
     "festivals": [
       "Christmas"
+    ],
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-14",
+    "name": "Patang 🪁",
+    "category": "laddu",
+    "description": "A graceful ivory and green crochet design featuring a beautiful leafy pattern.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-14.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festivals": [
+      "Maha Shivratri",
+      "Makar Sankranti"
     ],
     "price": null,
     "available": true
