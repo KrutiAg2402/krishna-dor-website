@@ -512,15 +512,10 @@ footer { background: #fffaf2; }
 .festival-carousel-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: min(100% - 40px, 1540px);
+  justify-content: center;
+  width: 100%;
   margin: 0 auto;
-  padding: 18px 0 12px;
-  color: #084b45;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 25px;
-  font-weight: 700;
+  padding: 14px 0 20px;
 }
 .festival-carousel-controls > div {
   display: flex;
