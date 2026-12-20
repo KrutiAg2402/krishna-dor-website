@@ -121,3 +121,15 @@ footer { border-top:1px solid var(--kd-line); }
   #shop { width:91%; }
 }
 @media (prefers-reduced-motion: reduce) { .mock-hero-image { animation:none; } }
+
+@media (min-width:768px) {
+  header > div { display:grid !important; grid-template-columns:1fr auto 1fr; }
+  header > div > a[href="#home"] { grid-column:1; }
+  header > div > nav { grid-column:2; }
+  header > div > div:last-child { grid-column:3; justify-self:end; }
+}
+#sankranti > div:first-child > p:first-child,
+#sankranti > div:first-child > h2,
+#sankranti > div:first-child > p:nth-child(3) { text-align:center; }
+#sankranti > div:first-child > p:nth-child(3) { margin-inline:auto; max-width:36rem; }
+#sankranti > div:first-child > div { margin-top:34px; }
