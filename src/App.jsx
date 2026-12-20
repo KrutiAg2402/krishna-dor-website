@@ -29,15 +29,34 @@ function Card({ item, saved, save, open, index }) {
 }
 function Modal({ close, children, className = '' }) {
   const closeRef = useRef(close)
+  const dialogRef = useRef(null)
   closeRef.current = close
   useEffect(() => {
-    const previous = document.body.style.overflow
+    const previousOverflow = document.body.style.overflow
+    const previousFocus = document.activeElement
     document.body.style.overflow = 'hidden'
-    const onKey = (e) => { if (e.key === 'Escape') closeRef.current() }
+    const dialog = dialogRef.current
+    const focusable = () => Array.from(dialog?.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])') || []).filter((node) => !node.hidden)
+    const first = focusable()[0]
+    ;(first || dialog)?.focus?.({ preventScroll: true })
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); closeRef.current(); return }
+      if (e.key !== 'Tab') return
+      const nodes = focusable()
+      if (!nodes.length) { e.preventDefault(); dialog?.focus(); return }
+      const firstNode = nodes[0]
+      const lastNode = nodes[nodes.length - 1]
+      if (e.shiftKey && document.activeElement === firstNode) { e.preventDefault(); lastNode.focus() }
+      else if (!e.shiftKey && document.activeElement === lastNode) { e.preventDefault(); firstNode.focus() }
+    }
     window.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey) }
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKey)
+      if (previousFocus?.isConnected) previousFocus.focus?.({ preventScroll: true })
+    }
   }, [])
-  return <div className="fixed inset-0 z-[80] flex items-end justify-center bg-[#162421]/55 backdrop-blur-[3px] sm:items-center sm:p-5" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}><section role="dialog" aria-modal="true" className={'relative max-h-[96dvh] w-full overflow-y-auto rounded-t-2xl bg-[#fffcf6] shadow-2xl sm:max-h-[92dvh] sm:rounded-2xl ' + className}>{children}</section></div>
+  return <div className="fixed inset-0 z-[80] flex items-end justify-center bg-[#162421]/55 backdrop-blur-[3px] sm:items-center sm:p-5" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}><section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" className={'relative max-h-[96dvh] w-full overflow-y-auto rounded-t-2xl bg-[#fffcf6] shadow-2xl sm:max-h-[92dvh] sm:rounded-2xl ' + className}>{children}</section></div>
 }
 function ProductModal({ item, close, add, initial }) {
   const [photo, setPhoto] = useState(0)
@@ -60,7 +79,7 @@ function App() {
   const [filter, setFilter] = useState('all')
   const [banner, setBanner] = useState(0)
   const [saved, setSaved] = useState(() => { try { const value = JSON.parse(localStorage.getItem('kd-saved') || '[]'); return new Set(Array.isArray(value) ? value.filter((id) => typeof id === 'string' && productById(id)) : []) } catch { return new Set() } })
-  const [bag, setBag] = useState(() => { try { const value = JSON.parse(localStorage.getItem('kd-bag') || '[]'); return Array.isArray(value) ? value.filter((line) => line && typeof line.id === 'string' && productById(line.id)).map((line) => ({ id: line.id, size: typeof line.size === 'string' ? line.size : '', measure: typeof line.measure === 'string' ? line.measure : '', colour: typeof line.colour === 'string' ? line.colour : '', qty: Number.isInteger(line.qty) ? Math.max(1, Math.min(99, line.qty)) : 1 })) : [] } catch { return [] } })
+  const [bag, setBag] = useState(() => { try { const value = JSON.parse(localStorage.getItem('kd-bag') || '[]'); return Array.isArray(value) ? value.filter((line) => line && typeof line.id === 'string' && productById(line.id)).map((line) => ({ id: line.id, size: line.size === 'Custom / need guidance' ? 'custom' : (typeof line.size === 'string' ? line.size : ''), measure: typeof line.measure === 'string' ? line.measure : '', colour: typeof line.colour === 'string' ? line.colour : '', qty: Number.isInteger(line.qty) ? Math.max(1, Math.min(99, line.qty)) : 1 })) : [] } catch { return [] } })
   const [panel, setPanel] = useState(null)
   const [note, setNote] = useState('')
   const [copied, setCopied] = useState(false)
