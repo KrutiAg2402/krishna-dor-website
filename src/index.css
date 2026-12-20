@@ -573,6 +573,13 @@ footer { background: #fffaf2; }
 .festival-showcase[data-festival="republic"] {
   background-image: url('/images/banners/Republic Day.png');
 }
+.festival-showcase[data-festival="christmas"] { background-image: url('/images/banners/Christmas.png'); }
+.festival-showcase[data-festival="mahashivratri"] { background-image: url('/images/banners/Mahashivratri.png'); }
+.festival-showcase[data-festival="ramnavami"] { background-image: url('/images/banners/Navami.png'); }
+.festival-showcase[data-festival="navratri"] { background-image: url('/images/banners/Navratri.png'); }
+.festival-showcase[data-festival="rakshabandhan"] { background-image: url('/images/banners/RakshaBandhan.png'); }
+.festival-showcase[data-festival="holi"] { background-image: url('/images/banners/holi.png'); }
+.festival-showcase[data-festival="newyear"] { background-image: url('/images/banners/newyear.png'); }
 .festival-showcase-inner {
   position: relative;
   z-index: 1;
