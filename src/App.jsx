@@ -183,7 +183,7 @@ function App() {
     })
     setPanel({ type: 'bag', message: index >= 0 ? 'Your changes are saved' : 'Added to your bag' })
   }
-  const draft = () => 'Radhe Radhe Krishna Dor! 🙏\nI’d like to order the following poshaks:\n\n' + bag.map((x, i) => { const p = productById(x.id); const imageUrl = p?.images?.[0] ? new URL(p.images[0], window.location.origin).href : ''; return (i + 1) + '. ' + (p?.name || x.id) + ' – ' + (p?.tag || '') + ' × ' + x.qty + '\nSize: ' + (x.size === 'Custom / need guidance' ? x.measure : x.size) + '\nColour: ' + (x.colour || 'As shown') + (imageUrl ? '\nDesign photo: ' + imageUrl : '') }).join('\n\n') + (note.trim() ? '\n\nNote: ' + note.trim() : '') + '\n\nCould you confirm the sizes, availability, total price and delivery time? Thank you!'
+  const draft = () => 'Radhe Radhe Krishna Dor! 🙏\nI’d like to order the following poshaks:\n\n' + bag.map((x, i) => { const p = productById(x.id); return (i + 1) + '. ' + (p?.name || x.id) + ' – ' + (p?.tag || '') + ' × ' + x.qty + '\nSize: ' + (x.size === 'Custom / need guidance' ? x.measure : x.size) + '\nColour: ' + (x.colour || 'As shown') }).join('\n\n') + (note.trim() ? '\n\nNote: ' + note.trim() : '') + '\n\nCould you confirm the sizes, availability, total price and delivery time? Thank you!'
   const go = (id) => { setMenu(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) }
   const how = () => setPanel({ type: 'how' })
   const review = () => setPanel({ type: 'review' })
