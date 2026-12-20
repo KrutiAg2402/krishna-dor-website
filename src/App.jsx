@@ -36,7 +36,7 @@ function Modal({ close, children, className = '' }) {
     const previousFocus = document.activeElement
     document.body.style.overflow = 'hidden'
     const dialog = dialogRef.current
-    const focusable = () => Array.from(dialog?.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])') || []).filter((node) => !node.hidden)
+    const focusable = () => Array.from(dialog?.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])') || []).filter((node) => !node.hidden && node.getClientRects().length > 0)
     const first = focusable()[0]
     ;(first || dialog)?.focus?.({ preventScroll: true })
     const onKey = (e) => {
@@ -60,13 +60,14 @@ function Modal({ close, children, className = '' }) {
 }
 function ProductModal({ item, close, add, initial }) {
   const [photo, setPhoto] = useState(0)
+  const touchStart = useRef(null)
   const [size, setSize] = useState(initial?.size || '')
   const [measure, setMeasure] = useState(initial?.measure || '')
   const [colour, setColour] = useState(initial?.colour || '')
   const [qty, setQty] = useState(initial?.qty || 1)
   const custom = size === 'custom'
   const availableSizes = item.category === 'laddu' ? Array.from({ length: 9 }, (_, i) => String(i)) : []
-  return <Modal close={close} className="max-w-[960px]"><SmallButton label="Close product" onClick={close} className="absolute right-3 top-3 z-10 bg-white/90"><X/></SmallButton><div className="grid md:grid-cols-2"><div className="bg-[#f6eedf] p-4 sm:p-6"><img src={item.images[photo]} alt={item.name} decoding="async" className="mx-auto aspect-square max-h-[58vh] w-full rounded-xl object-contain"/>{item.images.length > 1 && <div className="mt-3 flex justify-center gap-2">{item.images.map((src, i) => <button key={src} onClick={() => setPhoto(i)} aria-pressed={photo === i} className={'overflow-hidden rounded-lg border-2 ' + (photo === i ? 'border-[#0a4743]' : 'border-transparent opacity-60')}><img src={src} alt={'Photo ' + (i + 1)} loading="lazy" decoding="async" className="h-12 w-12 object-cover"/></button>)}</div>}</div>
+  return <Modal close={close} className="max-w-[960px]"><SmallButton label="Close product" onClick={close} className="absolute right-3 top-3 z-10 bg-white/90"><X/></SmallButton><div className="grid md:grid-cols-2"><div className="bg-[#f6eedf] p-4 sm:p-6" onTouchStart={(e) => { const t = e.touches[0]; touchStart.current = { x: t.clientX, y: t.clientY } }} onTouchEnd={(e) => { if (!touchStart.current || item.images.length < 2) return; const dx = e.changedTouches[0].clientX - touchStart.current.x; const dy = e.changedTouches[0].clientY - touchStart.current.y; touchStart.current = null; if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.45) setPhoto((current) => (current + (dx < 0 ? 1 : item.images.length - 1)) % item.images.length) }}><img src={item.images[photo]} alt={item.name} decoding="async" className="mx-auto aspect-square max-h-[58vh] w-full rounded-xl object-contain"/>{item.images.length > 1 && <div className="mt-3 flex justify-center gap-2">{item.images.map((src, i) => <button key={src} onClick={() => setPhoto(i)} aria-pressed={photo === i} className={'overflow-hidden rounded-lg border-2 ' + (photo === i ? 'border-[#0a4743]' : 'border-transparent opacity-60')}><img src={src} alt={'Photo ' + (i + 1)} loading="lazy" decoding="async" className="h-12 w-12 object-cover"/></button>)}</div>}</div>
     <div className="p-5 sm:p-9"><p className="text-xs font-semibold uppercase tracking-widest text-[#936021]">{item.tag}</p><h2 className="mt-2 pr-8 font-serif text-3xl leading-tight text-[#0a4743] sm:text-4xl">{item.name}</h2><p className="mt-3 text-sm leading-6 text-[#5f635c]">{item.description}</p><div className="my-5 grid gap-2 border-y border-[#e4dac9] py-4 text-sm"><p><b className="inline-block w-24">Colour</b>Made to order</p><p><b className="inline-block w-24">Craft</b>{item.category === 'mata' ? 'Decorative embroidery' : 'Hand crochet'}</p><p><b className="inline-block w-24">Price</b>Confirm on WhatsApp</p></div>
       <label htmlFor="size" className="text-sm font-semibold">{item.tag} size</label><select id="size" value={size} onChange={(e) => setSize(e.target.value)} className="mt-1 w-full rounded-lg border border-[#b7b3a8] bg-white p-3 text-sm"><option value="">Help me choose on WhatsApp</option>{availableSizes.map((s) => <option key={s} value={s}>Size {s}</option>)}<option value="custom">Enter measurements</option></select>
       {custom && <label className="mt-3 block text-sm font-semibold">Measurements / sizing details<textarea value={measure} onChange={(e) => setMeasure(e.target.value)} rows={2} maxLength={60} placeholder="Include cm or inches" className="mt-1 w-full rounded-lg border border-[#b7b3a8] bg-white p-3 text-sm font-normal"/></label>}
