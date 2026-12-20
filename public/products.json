@@ -1,37 +1,5 @@
 [
   {
-    "id": "pos-1",
-    "name": "Mor Pankh",
-    "category": "laddu",
-    "description": "A circle of peacock feathers in royal blue, green and turquoise. Rows of white pearls follow the crochet out to each scalloped tip.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-1.png",
-      "/images/laddu-gopal-poshak/pos-1a.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
-    "tags": [],
-    "festival": ""
-  },
-  {
-    "id": "pos-2",
-    "name": "Gulab",
-    "category": "laddu",
-    "description": "Raspberry pink and cream form a delicate zigzag around this full, round poshak. A scalloped cream edge finishes the skirt.",
-    "images": [
-      "/images/laddu-gopal-poshak/pos-2.png",
-      "/images/laddu-gopal-poshak/pos-2a.png"
-    ],
-    "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
-    "tags": [],
-    "festival": ""
-  },
-  {
     "id": "pos-3",
     "name": "Tulsi",
     "category": "laddu",
@@ -41,11 +9,10 @@
       "/images/laddu-gopal-poshak/pos-3a.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-4",
@@ -58,11 +25,10 @@
       "/images/laddu-gopal-poshak/pos-4b.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-5",
@@ -73,11 +39,10 @@
       "/images/laddu-gopal-poshak/pos-5.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-6",
@@ -89,11 +54,10 @@
       "/images/laddu-gopal-poshak/pos-6a.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-7",
@@ -105,11 +69,10 @@
       "/images/laddu-gopal-poshak/pos-7a.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-8",
@@ -120,11 +83,10 @@
       "/images/laddu-gopal-poshak/pos-8.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-9",
@@ -136,11 +98,10 @@
       "/images/laddu-gopal-poshak/pos-9a.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-10",
@@ -152,11 +113,10 @@
       "/images/laddu-gopal-poshak/pos-10a.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-11",
@@ -168,11 +128,10 @@
       "/images/laddu-gopal-poshak/pos-11a.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-12",
@@ -184,11 +143,10 @@
       "/images/laddu-gopal-poshak/pos-12a.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-13",
@@ -200,11 +158,10 @@
       "/images/laddu-gopal-poshak/pos-13a.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-14",
@@ -215,11 +172,10 @@
       "/images/laddu-gopal-poshak/pos-14.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-15",
@@ -230,11 +186,10 @@
       "/images/laddu-gopal-poshak/pos-15.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-16",
@@ -247,11 +202,10 @@
       "/images/laddu-gopal-poshak/pos-16b.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-17",
@@ -263,11 +217,10 @@
       "/images/laddu-gopal-poshak/pos-17a.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-18",
@@ -280,11 +233,10 @@
       "/images/laddu-gopal-poshak/pos-18b.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-19",
@@ -295,11 +247,10 @@
       "/images/laddu-gopal-poshak/pos-19.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-20",
@@ -310,11 +261,10 @@
       "/images/laddu-gopal-poshak/pos-20.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-21",
@@ -325,11 +275,10 @@
       "/images/laddu-gopal-poshak/pos-21.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-22",
@@ -340,11 +289,10 @@
       "/images/laddu-gopal-poshak/pos-22.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-23",
@@ -355,11 +303,10 @@
       "/images/laddu-gopal-poshak/pos-23.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-24",
@@ -370,11 +317,10 @@
       "/images/laddu-gopal-poshak/pos-24.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-25",
@@ -385,11 +331,10 @@
       "/images/laddu-gopal-poshak/pos-25.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-26",
@@ -400,11 +345,10 @@
       "/images/laddu-gopal-poshak/pos-26.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-27",
@@ -415,11 +359,10 @@
       "/images/laddu-gopal-poshak/pos-27.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-28",
@@ -430,11 +373,10 @@
       "/images/laddu-gopal-poshak/pos-28.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-29",
@@ -445,11 +387,10 @@
       "/images/laddu-gopal-poshak/pos-29.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-30",
@@ -460,11 +401,10 @@
       "/images/laddu-gopal-poshak/pos-30.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-31",
@@ -475,11 +415,10 @@
       "/images/laddu-gopal-poshak/pos-31.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-32",
@@ -490,11 +429,10 @@
       "/images/laddu-gopal-poshak/pos-32.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-33",
@@ -505,11 +443,10 @@
       "/images/laddu-gopal-poshak/pos-33.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-34",
@@ -520,11 +457,10 @@
       "/images/laddu-gopal-poshak/pos-34.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "pos-35",
@@ -535,11 +471,10 @@
       "/images/laddu-gopal-poshak/pos-35.png"
     ],
     "tag": "Laddu Gopal Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-1",
@@ -551,11 +486,10 @@
       "/images/mata-poshak/mpos-1a.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-2",
@@ -567,11 +501,10 @@
       "/images/mata-poshak/mpos-2a.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-3",
@@ -582,11 +515,10 @@
       "/images/mata-poshak/mpos-3.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-4",
@@ -597,11 +529,10 @@
       "/images/mata-poshak/mpos-4.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-5",
@@ -612,11 +543,10 @@
       "/images/mata-poshak/mpos-5.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-6",
@@ -628,11 +558,10 @@
       "/images/mata-poshak/mpos-6a.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-7",
@@ -643,11 +572,10 @@
       "/images/mata-poshak/mpos-7.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-8",
@@ -658,11 +586,10 @@
       "/images/mata-poshak/mpos-8.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-9",
@@ -673,11 +600,10 @@
       "/images/mata-poshak/mpos-9.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-10",
@@ -688,11 +614,10 @@
       "/images/mata-poshak/mpos-10.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "mpos-11",
@@ -703,11 +628,10 @@
       "/images/mata-poshak/mpos-11.png"
     ],
     "tag": "Mata Ji",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "jjpos-1",
@@ -718,11 +642,10 @@
       "/images/jugaljodi-poshak/jjpos-1.png"
     ],
     "tag": "Jugal Jodi",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "jjpos-2",
@@ -735,11 +658,10 @@
       "/images/jugaljodi-poshak/jjpos-2b.png"
     ],
     "tag": "Jugal Jodi",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "tmpos-1",
@@ -750,11 +672,10 @@
       "/images/tulsimata-poshak/tmpos-1.png"
     ],
     "tag": "Tulsi Maa",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "tmpos-2",
@@ -765,11 +686,10 @@
       "/images/tulsimata-poshak/tmpos-2.png"
     ],
     "tag": "Tulsi Maa",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "tmpos-3",
@@ -780,11 +700,10 @@
       "/images/tulsimata-poshak/tmpos-3.png"
     ],
     "tag": "Tulsi Maa",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
   },
   {
     "id": "tmpos-4",
@@ -795,10 +714,39 @@
       "/images/tulsimata-poshak/tmpos-4.png"
     ],
     "tag": "Tulsi Maa",
-    "price": null,
-    "available": true,
-    "featured": false,
     "tags": [],
-    "festival": ""
+    "festival": "",
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-1",
+    "name": "Mayura",
+    "category": "laddu",
+    "description": "Beautifully handcrafted in vibrant blue and green, inspired by Lord Krishna's divine morpankh. Adorned with delicate pearl details, perfect for mandir and festive décor.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-1.png",
+      "/images/laddu-gopal-poshak/pos-1a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festival": "Janmashtami",
+    "price": null,
+    "available": true
+  },
+  {
+    "id": "pos-2",
+    "name": "Kesari",
+    "category": "laddu",
+    "description": "A beautiful handmade crochet creation in festive saffron, white and green, adorned with delicate pearls. Perfect for festive and mandir décor.",
+    "images": [
+      "/images/laddu-gopal-poshak/pos-2.png",
+      "/images/laddu-gopal-poshak/pos-2a.png"
+    ],
+    "tag": "Laddu Gopal Ji",
+    "tags": [],
+    "festival": "Republic Day",
+    "price": null,
+    "available": true
   }
 ]
