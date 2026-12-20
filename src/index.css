@@ -664,8 +664,7 @@ footer { background: #fffaf2; }
 .festival-showcase-card article > button:first-child > span:first-child img {
   object-fit: cover;
 }
-.festival-showcase-card .festival-product-tag,
-.festival-showcase-card article > button:first-child > span:nth-child(3) {
+.festival-showcase-card .festival-product-tag {
   display: none;
 }
 .festival-showcase-card .festival-product-name {
