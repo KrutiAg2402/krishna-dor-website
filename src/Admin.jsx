@@ -11,7 +11,7 @@ const SETTINGS_PATH = 'public/site-settings.json'
 const encodeBase64 = (value) => { const bytes = new TextEncoder().encode(value); let binary = ''; bytes.forEach((byte) => { binary += String.fromCharCode(byte) }); return btoa(binary) }
 const decodeBase64 = (value) => { const binary = atob(value.replace(/\\s/g, '')); const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0)); return new TextDecoder().decode(bytes) }
 const categoryLabel = Object.fromEntries(categories.filter((item) => item.id !== 'all').map((item) => [item.id, item.label]))
-const FESTIVALS = ['New Year', 'Makar Sankranti', 'Republic Day', 'Holi', 'Maha Shivratri', 'Ram Navami', 'Hanuman Jayanti', 'Akshaya Tritiya', 'Raksha Bandhan', 'Janmashtami', 'Ganesh Chaturthi', 'Navratri', 'Dussehra', 'Karwa Chauth', 'Diwali', 'Govardhan Puja', 'Bhai Dooj', 'Christmas', 'Other']
+const FESTIVALS = ['New Year', 'Makar Sankranti', 'Republic Day', 'Independence Day', 'Holi', 'Maha Shivratri', 'Ram Navami', 'Hanuman Jayanti', 'Akshaya Tritiya', 'Raksha Bandhan', 'Janmashtami', 'Ganesh Chaturthi', 'Navratri', 'Dussehra', 'Karwa Chauth', 'Diwali', 'Govardhan Puja', 'Bhai Dooj', 'Christmas', 'Other']
 function validateCatalogue(value) {
   if (!Array.isArray(value)) throw new Error('The JSON file must contain an array of products.')
   const ids = new Set()
