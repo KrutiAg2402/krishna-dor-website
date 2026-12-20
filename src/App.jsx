@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, Menu, MessageCircle, X, ShoppingBag, Instagram, Flower2, Plus, Minus, Copy, Check, Trash2 } from 'lucide-react'
 import { categories, products } from './data/products'
 
@@ -29,13 +29,15 @@ function Card({ item, saved, save, open, index }) {
   </article>
 }
 function Modal({ close, children, className = '' }) {
+  const closeRef = useRef(close)
+  closeRef.current = close
   useEffect(() => {
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const onKey = (e) => { if (e.key === 'Escape') close() }
+    const onKey = (e) => { if (e.key === 'Escape') closeRef.current() }
     window.addEventListener('keydown', onKey)
     return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey) }
-  }, [close])
+  }, [])
   return <div className="fixed inset-0 z-[80] flex items-end justify-center bg-[#162421]/55 backdrop-blur-[3px] sm:items-center sm:p-5" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}><section role="dialog" aria-modal="true" className={'relative max-h-[96dvh] w-full overflow-y-auto rounded-t-2xl bg-[#fffcf6] shadow-2xl sm:max-h-[92dvh] sm:rounded-2xl ' + className}>{children}</section></div>
 }
 function ProductModal({ item, close, add, initial }) {
