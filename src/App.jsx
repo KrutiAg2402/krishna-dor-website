@@ -130,7 +130,7 @@ function App() {
   const festival = siteSettings.homepageFestival || 'Makar Sankranti'
   const festivalProducts = products.filter((p) => p.available !== false && p.festival === festival)
   const fallbackIds = festival === 'Republic Day' ? ['pos-9','pos-10','pos-11','pos-12'] : ['pos-7','pos-8','pos-9','pos-10']
-  const featuredFestivalProducts = (festivalProducts.length ? festivalProducts : fallbackIds.map(productById).filter(Boolean)).slice(0, 4)
+  const featuredFestivalProducts = (festivalProducts.length ? festivalProducts : products.filter((p) => p.available !== false && p.tags?.includes('recommended')).slice(0, 4)).slice(0, 4)
   const [saved, setSaved] = useState(() => { try { return new Set(JSON.parse(localStorage.getItem('kd-saved') || '[]')) } catch { return new Set() } })
   const [bag, setBag] = useState(readBag)
   const [panel, setPanel] = useState(null)
@@ -194,7 +194,7 @@ function App() {
       </section>
       <div className="h-3 border-y border-[#b98740]/40 bg-[#efe3ce]"/>
       <section id="sankranti" className="festival-section scroll-mt-20">
-        <div className="festival-showcase" data-festival={festival === 'Republic Day' ? 'republic' : 'sankranti'}>
+        <div className="festival-showcase" data-festival={festival === 'Republic Day' ? 'republic' : festival === 'Makar Sankranti' ? 'sankranti' : 'other'}>
           <div className="festival-showcase-inner">
             <div className="festival-showcase-heading">
               <p className="festival-eyebrow">Festival special</p>
