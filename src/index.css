@@ -705,7 +705,7 @@ footer { background: #fffaf2; }
 /* Main hero uses the uploaded brand background with the active dress layered above it */
 .mock-hero {
   background-color: #fff8ed !important;
-  background-image: url('/images/banners/main_bg.png');
+  background-image: url('/images/banners/main_bg2.png');
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -786,4 +786,33 @@ footer { background: #fffaf2; }
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+}
+
+
+/* Main hero: use the new background artwork alone and place copy on the right */
+.mock-hero-image,
+.mock-hero-spot {
+  display: none !important;
+}
+.mock-hero {
+  background-image: url('/images/banners/main_bg2.png') !important;
+  background-position: center;
+  background-size: cover;
+}
+.mock-hero-copy {
+  width: min(44%, 650px);
+  margin-left: auto;
+  margin-right: max(8%, calc((100% - 1390px)/2));
+  text-align: left;
+}
+.mock-hero-description {
+  max-width: 31em;
+}
+@media (max-width: 760px) {
+  .mock-hero-copy {
+    width: 88%;
+    margin: 0 auto;
+    text-align: center;
+    align-items: center;
+  }
 }
