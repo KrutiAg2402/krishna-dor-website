@@ -116,6 +116,17 @@ function ProductModal({ item, close, add, initial }) {
 }
 function App() {
   const festivalRailRef = useRef(null)
+  useEffect(() => {
+    if (homepageFestivals.length < 2) return
+    const interval = window.setInterval(() => {
+      const rail = festivalRailRef.current
+      if (!rail || document.hidden) return
+      const nextLeft = rail.scrollLeft + rail.clientWidth
+      if (nextLeft >= rail.scrollWidth - 2) rail.scrollTo({ left: 0, behavior: 'smooth' })
+      else rail.scrollBy({ left: rail.clientWidth, behavior: 'smooth' })
+    }, 8000)
+    return () => window.clearInterval(interval)
+  }, [homepageFestivals.length])
   const [products, setProducts] = useState([])
   const [catalogueError, setCatalogueError] = useState('')
   const [siteSettings, setSiteSettings] = useState({ homepageFestivals: ['Makar Sankranti'] })
