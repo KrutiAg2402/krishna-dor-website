@@ -720,10 +720,10 @@ footer { background: #fffaf2; }
   height: 88%;
   object-fit: cover;
   object-position: center;
-  border: 1px solid rgba(164,119,55,.28);
-  border-radius: 24px;
-  background: rgba(255,253,248,.65);
-  box-shadow: 0 10px 36px rgba(73,55,31,.12);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .mock-hero-shade {
   z-index: 0;
