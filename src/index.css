@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -133,3 +135,46 @@ footer { border-top:1px solid var(--kd-line); }
 #sankranti > div:first-child > p:nth-child(3) { text-align:center; }
 #sankranti > div:first-child > p:nth-child(3) { margin-inline:auto; max-width:36rem; }
 #sankranti > div:first-child > div { margin-top:34px; }
+
+
+/* Final mock alignment: banner proportions, fine heritage borders and typography */
+:root { --kd-teal:#0b4b45; --kd-gold:#98652b; --kd-paper:#fffdf8; --kd-line:#d9c39c; }
+.mock-hero {
+  min-height: 0;
+  height: clamp(500px, 40vw, 820px);
+  aspect-ratio: 3.2 / 1;
+  border-bottom: 1px solid rgba(152,101,43,.45);
+}
+.mock-hero-copy { padding-top: 55px; padding-bottom: 75px; }
+.mock-hero h1, #sankranti h2, #shop h2, #story h2,
+#shop article .font-serif, .mock-hero-copy h1 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+}
+.mock-hero h1 { font-size:clamp(58px,6vw,104px); }
+#sankranti {
+  position:relative;
+  border-top: 7px double #b98740;
+  border-bottom: 1px solid rgba(152,101,43,.35);
+}
+#shop { position:relative; }
+#shop article > button:first-child > span:first-child {
+  border: 1px solid #d9c39c;
+  border-radius: 10px;
+  padding: 5px;
+  background: #fffdf8;
+  box-shadow: 0 3px 14px rgba(75,53,24,.06);
+}
+#shop article > button:first-child > span:first-child img { border-radius:6px; }
+#shop article .font-serif { font-size:clamp(22px,1.8vw,28px); }
+#shop article { padding: 0 0 13px; }
+#shop article:after {
+  content:""; display:block; height:1px; margin-top:13px;
+  background:linear-gradient(90deg,transparent,#d9c39c 18%,#d9c39c 82%,transparent);
+}
+#shop > div > div:nth-of-type(2) { border-top:1px solid #d9c39c; padding-top:20px; }
+@media (max-width:900px) {
+  .mock-hero { height:auto; min-height:610px; aspect-ratio:auto; }
+}
+@media (max-width:600px) {
+  .mock-hero { min-height:620px; }
+}
