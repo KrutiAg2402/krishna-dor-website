@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { BrowserRouter, Routes, Route, Link, useParams, useNavigate } from 'react-router-dom'
+import { Routes, Route, Link, useParams, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Heart, Menu, MessageCircle, X, Instagram, Scissors, Sparkles, ShieldCheck } from 'lucide-react'
 import { categories, products } from './data/products'
 
@@ -87,5 +87,5 @@ function AppContent() {
 }
 
 export default function App() {
-  return <BrowserRouter><AppContent/></BrowserRouter>
+  return <AppContent />
 }
