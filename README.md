@@ -60,3 +60,17 @@ The storefront loads product data at runtime from `public/products.json`. Produc
 You can also import an existing `products.json` into the dashboard before editing. The dashboard runs entirely in the browser: edits are not persisted to GitHub automatically, and its `/admin` route has no authentication. Use it locally on a trusted computer; do not treat the deployed route as a private or secure admin panel. Never add a GitHub token or other secret to frontend code.
 
 Product records support `id`, `name`, `category`, `description`, `images`, `tag`, optional numeric `price`, `available`, and `tags`. The `tags` array currently accepts `recommended` and `festival`; either or both can be selected in the dashboard. These labels are displayed on storefront product cards.
+
+
+### Direct GitHub publishing from the dashboard
+
+The `/admin` dashboard can publish `public/products.json` directly to the configured GitHub branch without a manual download/upload step.
+
+1. Create a **fine-grained personal access token** in GitHub.
+2. Restrict repository access to `krishna-dor-website` only.
+3. Grant **Contents: Read and write** (no other repository permissions are needed).
+4. Open `/admin`, paste the token, and choose **Connect / reload**.
+5. Edit products and choose **Publish to GitHub**. GitHub creates a commit on `design/mock-website-refresh`; the hosting provider deploys it according to its configured build integration.
+6. Choose **Disconnect** when finished.
+
+The token is held in page memory only and is not stored in browser storage or included in the repository. Anyone with access to the dashboard while connected could use the token's repository write permission. Use a short expiry, keep the dashboard restricted to a trusted device, and disconnect when done. This browser-only design does not provide a secure multi-user admin login. Product image files still need to be uploaded to GitHub separately.
