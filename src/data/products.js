@@ -1,20 +1,58 @@
 export const categories = [
-  { id: 'all', label: 'All creations' },
-  { id: 'bhakti', label: 'Laddu Gopal & Bhakti' },
-  { id: 'accessories', label: 'Crochet accessories' },
-  { id: 'home', label: 'Home & pooja decor' },
-  { id: 'gifts', label: 'Handmade gifts' },
+  { id: 'all', label: 'All dresses' },
+  { id: 'laddu', label: 'Laddu Gopal Ji' },
+  { id: 'mata', label: 'Mata Ji' },
 ]
 
-// Starter catalogue concepts. Replace the sample images and descriptions with actual
-// Krishna Dor product photos/details before publishing; do not treat these as live stock.
+// Real Krishna Dor photos from public/images/laddu-gopal-poshak.
+// Product groupings are provisional: confirm exact style names and availability with the owner.
 export const products = [
-  { id: 'laddu-gopal-poshak', name: 'Laddu Gopal Woollen Poshak', category: 'bhakti', price: 0, description: 'Warm, hand-crocheted poshak for your beloved Thakur Ji.', image: 'https://images.unsplash.com/photo-1604881988758-f76ad2f7add1?auto=format&fit=crop&w=900&q=85', tag: 'Bhakti collection' },
-  { id: 'mukut-pagdi', name: 'Crochet Mukut & Pagdi', category: 'bhakti', price: 0, description: 'Colourful handmade headwear with thoughtful detailing.', image: 'https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=85', tag: 'Made to order' },
-  { id: 'thakurji-aasan', name: 'Thakur Ji Aasan', category: 'bhakti', price: 0, description: 'A soft crochet seat for your mandir setup.', image: 'https://images.unsplash.com/photo-1604881988758-f76ad2f7add1?auto=format&fit=crop&w=900&q=85', tag: 'Bhakti collection' },
-  { id: 'crochet-bag', name: 'Everyday Crochet Bag', category: 'accessories', price: 0, description: 'A handmade accessory in colours you can make your own.', image: 'https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=85', tag: 'New collection idea' },
-  { id: 'crochet-flowers', name: 'Crochet Flowers', category: 'gifts', price: 0, description: 'A keepsake bouquet that stays lovely season after season.', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85', tag: 'Gift idea' },
-  { id: 'coasters-doilies', name: 'Coasters & Doilies', category: 'home', price: 0, description: 'Delicate handmade accents for tables and corners at home.', image: 'https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=900&q=85', tag: 'Home collection' },
-  { id: 'pooja-thali-mat', name: 'Pooja Thali Mat', category: 'home', price: 0, description: 'A colourful crochet base for your pooja essentials.', image: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85', tag: 'Made to order' },
-  { id: 'toran', name: 'Crochet Toran', category: 'home', price: 0, description: 'A festive handmade doorway accent for special occasions.', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85', tag: 'Festive favourite' },
+  {
+    id: 'green-cream-crochet-poshak',
+    name: 'Green & Cream Crochet Poshak',
+    category: 'laddu',
+    description: 'A two-tone woollen crochet dress with a contrasting green border.',
+    image: '/images/laddu-gopal-poshak/6678ACD9-ED93-42ED-BE51-9C5881D68DC6_4_5005_c.jpeg',
+    tag: 'Laddu Gopal Ji',
+  },
+  {
+    id: 'pink-cream-crochet-poshak',
+    name: 'Pink & Cream Crochet Poshak',
+    category: 'laddu',
+    description: 'A bright pink and cream handmade crochet design.',
+    image: '/images/laddu-gopal-poshak/81AA5557-FA12-45F6-A8C8-E0E60FECDE32_1_105_c.jpeg',
+    tag: 'Laddu Gopal Ji',
+  },
+  {
+    id: 'green-white-crochet-dress',
+    name: 'Green & White Crochet Dress',
+    category: 'laddu',
+    description: 'A cheerful green and white woollen crochet combination.',
+    image: '/images/laddu-gopal-poshak/00E0C880-2A9D-4C3D-BD2D-23B2BB068E5D_1_105_c.jpeg',
+    tag: 'Laddu Gopal Ji',
+  },
+  {
+    id: 'blue-white-crochet-poshak',
+    name: 'Blue & White Crochet Poshak',
+    category: 'laddu',
+    description: 'A soft white crochet design finished with royal-blue edging.',
+    image: '/images/laddu-gopal-poshak/3771461E-1AD9-423C-B59D-0857A098C4B7_4_5005_c.jpeg',
+    tag: 'Laddu Gopal Ji',
+  },
+  {
+    id: 'pink-yellow-crochet-poshak',
+    name: 'Pink & Yellow Crochet Poshak',
+    category: 'laddu',
+    description: 'A playful two-colour crochet design in pink and yellow.',
+    image: '/images/laddu-gopal-poshak/481F279A-E979-4EDF-86D7-55B56CB561D7_4_5005_c.jpeg',
+    tag: 'Laddu Gopal Ji',
+  },
+  {
+    id: 'mata-ji-dress',
+    name: 'Mata Ji Dress',
+    category: 'mata',
+    description: 'A decorative dress from the Mata Ji collection. Enquire for details.',
+    image: '/images/laddu-gopal-poshak/DFEC483F-411B-48EC-A776-BC9943B09778.jpeg',
+    tag: 'Mata Ji',
+  },
 ]
