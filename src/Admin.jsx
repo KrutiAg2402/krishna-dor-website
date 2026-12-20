@@ -65,7 +65,7 @@ export default function Admin() {
     try {
       const clean = validateCatalogue(products)
       setSaving(true); setError(''); setStatus('Publishing catalogue to GitHub…')
-      const response = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_PATH}`, { method: 'PUT', headers: { Authorization: `Bearer ${token.trim()}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', 'X-GitHub-Api-Version': '2022-11-28' }, body: JSON.stringify({ message: 'Update product catalogue from admin dashboard', content: encodeBase64(JSON.stringify(clean, null, 2) + '\\n'), sha: catalogueSha, branch: GITHUB_BRANCH }) })
+      const response = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_PATH}`, { method: 'PUT', headers: { Authorization: `Bearer ${token.trim()}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', 'X-GitHub-Api-Version': '2022-11-28' }, body: JSON.stringify({ message: 'Update product catalogue from admin dashboard', content: encodeBase64(JSON.stringify(clean, null, 2) + '\n'), sha: catalogueSha, branch: GITHUB_BRANCH }) })
       const data = await response.json()
       if (!response.ok) throw new Error(response.status === 409 || response.status === 422 ? 'GitHub rejected the update because the catalogue changed or the token lacks permission. Reconnect to reload the latest JSON, then retry.' : (data.message || 'GitHub publish failed.'))
       setCatalogueSha(data.content.sha)
