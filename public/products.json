@@ -11,7 +11,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-2",
@@ -25,7 +26,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-3",
@@ -39,7 +41,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-4",
@@ -54,7 +57,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-5",
@@ -67,7 +71,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-6",
@@ -81,7 +86,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-7",
@@ -95,7 +101,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-8",
@@ -108,7 +115,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-9",
@@ -122,7 +130,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-10",
@@ -136,7 +145,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-11",
@@ -150,7 +160,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-12",
@@ -164,7 +175,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-13",
@@ -178,7 +190,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-14",
@@ -191,7 +204,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-15",
@@ -204,7 +218,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-16",
@@ -219,7 +234,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-17",
@@ -233,7 +249,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-18",
@@ -248,7 +265,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-19",
@@ -261,7 +279,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-20",
@@ -274,7 +293,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-21",
@@ -287,7 +307,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-22",
@@ -300,7 +321,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-23",
@@ -313,7 +335,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-24",
@@ -326,7 +349,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-25",
@@ -339,7 +363,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-26",
@@ -352,7 +377,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-27",
@@ -365,7 +391,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-28",
@@ -378,7 +405,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-29",
@@ -391,7 +419,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-30",
@@ -404,7 +433,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-31",
@@ -417,7 +447,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-32",
@@ -430,7 +461,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-33",
@@ -443,7 +475,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-34",
@@ -456,7 +489,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "pos-35",
@@ -469,7 +503,8 @@
     "tag": "Laddu Gopal Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-1",
@@ -483,7 +518,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-2",
@@ -497,7 +533,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-3",
@@ -510,7 +547,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-4",
@@ -523,7 +561,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-5",
@@ -536,7 +575,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-6",
@@ -550,7 +590,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-7",
@@ -563,7 +604,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-8",
@@ -576,7 +618,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-9",
@@ -589,7 +632,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-10",
@@ -602,7 +646,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "mpos-11",
@@ -615,7 +660,8 @@
     "tag": "Mata Ji",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "jjpos-1",
@@ -628,7 +674,8 @@
     "tag": "Jugal Jodi",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "jjpos-2",
@@ -643,7 +690,8 @@
     "tag": "Jugal Jodi",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "tmpos-1",
@@ -656,7 +704,8 @@
     "tag": "Tulsi Maa",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "tmpos-2",
@@ -669,7 +718,8 @@
     "tag": "Tulsi Maa",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "tmpos-3",
@@ -682,7 +732,8 @@
     "tag": "Tulsi Maa",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   },
   {
     "id": "tmpos-4",
@@ -695,6 +746,7 @@
     "tag": "Tulsi Maa",
     "price": null,
     "available": true,
-    "featured": false
+    "featured": false,
+    "tags": []
   }
 ]
