@@ -573,7 +573,8 @@ footer { background: #fffaf2; }
   max-width: 100%;
   box-sizing: border-box;
   overflow: hidden;
-  min-height: 580px;
+  height: clamp(390px, 42vw, 680px);
+  min-height: 0;
   background-color: #fff4e5;
   background-image: url('/images/banners/Makar Sankranti.png');
   background-position: center top;
@@ -746,8 +747,11 @@ footer { background: #fffaf2; }
 .festival-showcase[data-festival="republic"] .festival-showcase-inner {
   animation: festival-slide-in-right .72s cubic-bezier(.22,.75,.2,1) both;
 }
+@media (max-width: 900px) {
+  .festival-showcase { height: auto; min-height: clamp(570px, 82vw, 700px); background-position: center top; }
+}
 @media (max-width: 760px) {
-  .festival-showcase { min-height: auto; background-position: center top; }
+  .festival-showcase { height: auto; min-height: 620px; background-position: center top; }
   .festival-showcase-inner { width: min(100% - 28px, 620px); padding: 55px 0 38px; }
   .festival-showcase-heading h2 { font-size: clamp(42px, 10vw, 64px); }
   .festival-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; margin-top: 26px; }
@@ -757,6 +761,7 @@ footer { background: #fffaf2; }
   .festival-showcase-link { margin-top: 32px; }
 }
 @media (max-width: 420px) {
+  .festival-showcase { min-height: 600px; }
   .festival-showcase-inner { width: calc(100% - 24px); }
   .festival-showcase-heading h2 { font-size: 43px; }
   .festival-showcase-grid { gap: 20px 11px; }
