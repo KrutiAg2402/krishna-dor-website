@@ -194,12 +194,12 @@ function App() {
         const festivalProducts = products.filter((p) => p.available !== false && p.festivals?.includes(festival) || p.festival === festival)
         const featuredFestivalProducts = (festivalProducts.length ? festivalProducts : products.filter((p) => p.available !== false && p.tags?.includes('recommended')).slice(0, 4)).slice(0, 4)
         return <section id={festivalIndex === 0 ? 'sankranti' : undefined} className="festival-section scroll-mt-20" key={festival}>
-          <div className="festival-showcase" data-festival={festival === 'Republic Day' ? 'republic' : festival === 'Independence Day' ? 'independence' : festival === 'Makar Sankranti' ? 'sankranti' : 'other'}>
+          <div className="festival-showcase" data-festival={festival === 'Republic Day' ? 'republic' : festival === 'Independence Day' ? 'independence' : festival === 'Teej' ? 'teej' : festival === 'Makar Sankranti' ? 'sankranti' : 'other'}>
             <div className="festival-showcase-inner">
               <div className="festival-showcase-heading">
                 <p className="festival-eyebrow">Festival special</p>
                 <h2>{festival}</h2>
-                <p>{festival === 'Makar Sankranti' ? 'From kites to marigolds, festive poshaks for Laddu Gopal Ji.' : festival === 'Republic Day' ? 'Celebrate the spirit of India with handmade poshaks in the colours of our tricolour.' : festival === 'Independence Day' ? 'Celebrate freedom with tricolour-inspired handmade poshaks for Laddu Gopal Ji.' : 'Celebrate the occasion with handmade crochet creations from Krishna Dor.'}</p>
+                <p>{festival === 'Makar Sankranti' ? 'From kites to marigolds, festive poshaks for Laddu Gopal Ji.' : festival === 'Republic Day' ? 'Celebrate the spirit of India with handmade poshaks in the colours of our tricolour.' : festival === 'Independence Day' ? 'Celebrate freedom with tricolour-inspired handmade poshaks for Laddu Gopal Ji.' : festival === 'Teej' ? 'Mark Teej with beautiful handmade festive poshaks and traditional colours.' : 'Celebrate the occasion with handmade crochet creations from Krishna Dor.'}</p>
               </div>
               <div className="festival-showcase-grid">
                 {featuredFestivalProducts.map((p, i) => <div className="festival-showcase-card" key={p.id}><Card item={p} index={i} saved={saved.has(p.id)} save={save} open={openProduct}/></div>)}
