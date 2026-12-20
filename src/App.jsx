@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, Menu, MessageCircle, X, ShoppingBag, Instagram, Flower2, Plus, Minus, Copy, Check, Trash2 } from 'lucide-react'
 import { categories, products } from './data/products'
 
-const PHONE = (import.meta.env.VITE_WHATSAPP_NUMBER || '917310606676').replace(/\\D/g, '')
-if (!/^\\d{8,15}$/.test(PHONE)) throw new Error('VITE_WHATSAPP_NUMBER must contain 8–15 digits in international format')
+const PHONE = (import.meta.env.VITE_WHATSAPP_NUMBER || '917310606676').replace(/\D/g, '')
+if (!/^\d{8,15}$/.test(PHONE)) throw new Error('VITE_WHATSAPP_NUMBER must contain 8–15 digits in international format')
 const WA = 'https://wa.me/' + PHONE
 const LOGO = '/images/brand/0E6BBD3F-099E-4425-B452-C7D647A1C82B_1_105_c.jpeg'
 const sizes = ['0','1','2','3','4','5','6','7','8','9','10','Custom / need guidance']
@@ -78,7 +78,10 @@ function Modal({ close, children, className = '' }) {
       }
       const first = elements[0]
       const last = elements[elements.length - 1]
-      if (event.shiftKey && document.activeElement === first) {
+      if (!dialogRef.current?.contains(document.activeElement)) {
+        event.preventDefault()
+        first.focus()
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault()
         last.focus()
       } else if (!event.shiftKey && document.activeElement === last) {
