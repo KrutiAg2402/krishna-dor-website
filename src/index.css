@@ -755,23 +755,26 @@ footer { background: #fffaf2; }
   isolation: isolate;
 }
 .kd-watermarked-image::after {
-  content: "Krishna Dor";
+  content: "Krishna Dor     Krishna Dor     Krishna Dor     Krishna Dor\\A\\A Krishna Dor     Krishna Dor     Krishna Dor     Krishna Dor\\A\\A Krishna Dor     Krishna Dor     Krishna Dor     Krishna Dor\\A\\A Krishna Dor     Krishna Dor     Krishna Dor     Krishna Dor\\A\\A Krishna Dor     Krishna Dor     Krishna Dor     Krishna Dor\\A\\A Krishna Dor     Krishna Dor     Krishna Dor     Krishna Dor\\A\\A Krishna Dor     Krishna Dor     Krishna Dor     Krishna Dor";
   position: absolute;
   z-index: 2;
-  right: 12px;
-  bottom: 12px;
-  padding: 5px 9px;
-  border: 1px solid rgba(255,255,255,.48);
-  border-radius: 4px;
-  background: rgba(20,49,42,.34);
-  color: rgba(255,255,255,.88);
+  inset: -45%;
+  display: block;
+  width: 190%;
+  height: 190%;
+  overflow: hidden;
+  color: rgba(255,255,255,.66);
   font-family: Georgia, serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: clamp(13px, 1.2vw, 19px);
+  font-weight: 700;
   letter-spacing: .08em;
-  line-height: 1.2;
-  text-shadow: 0 1px 3px rgba(0,0,0,.5);
+  line-height: 4.8;
+  text-shadow: 0 1px 3px rgba(0,0,0,.72), 0 0 1px rgba(0,0,0,.8);
+  white-space: pre;
+  transform: rotate(-27deg);
+  transform-origin: center;
   pointer-events: none;
+  user-select: none;
 }
 .kd-watermarked-contain::after {
   right: 18px;
@@ -780,4 +783,13 @@ footer { background: #fffaf2; }
 .kd-watermarked-image img {
   -webkit-user-drag: none;
   user-select: none;
+}
+
+
+/* Discourage casual copying of displayed product images; this does not block screenshots. */
+.kd-watermarked-image,
+.kd-watermarked-image img {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
