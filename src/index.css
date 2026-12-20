@@ -50,7 +50,7 @@ header nav a:hover, header nav button:hover { color: var(--kd-gold); }
 }
 .mock-hero-image {
   position: absolute; inset: 0 0 0 auto; z-index: -2; width: 66%; height: 100%;
-  object-fit: cover; object-position: center 42%; animation: kd-hero-in .65s ease both;
+  object-fit: cover; object-position: center 42%; animation: none;
 }
 .mock-hero-shade {
   position: absolute; inset: 0; z-index: -1;
