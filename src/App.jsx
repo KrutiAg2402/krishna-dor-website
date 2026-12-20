@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Routes, Route, Link, useParams, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Heart, Menu, MessageCircle, X, Instagram, Scissors, Sparkles, ShieldCheck } from 'lucide-react'
 import { categories, products } from './data/products'
@@ -58,6 +58,10 @@ function ProductPage() {
   const navigate = useNavigate()
   const product = products.find((item) => item.id === productId)
   const [selectedImage, setSelectedImage] = useState(0)
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    setSelectedImage(0)
+  }, [productId])
   if (!product) return <main className="mx-auto max-w-3xl px-5 py-24 text-center"><h1 className="font-display text-3xl text-[#174f4b]">Dress not found</h1><Link to="/#shop" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#174f4b]"><ArrowLeft size={16}/> Back to dresses</Link></main>
   const images = product.images || []
   const changeImage = (direction) => setSelectedImage((current) => (current + direction + images.length) % images.length)
