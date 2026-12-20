@@ -198,7 +198,7 @@ function App() {
         const festivalProducts = products.filter((p) => p.available !== false && (p.festivals?.includes(festival) || p.festival === festival))
         const featuredFestivalProducts = (festivalProducts.length ? festivalProducts : products.filter((p) => p.available !== false && p.tags?.includes('recommended')).slice(0, 4)).slice(0, 4)
         return <section id={festivalIndex === 0 ? 'sankranti' : undefined} className="festival-section scroll-mt-20" key={festival}>
-          <div className="festival-showcase" data-festival={festival === 'Republic Day' ? 'republic' : festival === 'Independence Day' ? 'independence' : festival === 'Teej' ? 'teej' : festival === 'Makar Sankranti' ? 'sankranti' : 'other'}>
+          <div className="festival-showcase" data-festival={festival === 'Republic Day' ? 'republic' : festival === 'Independence Day' ? 'independence' : festival === 'Teej' ? 'teej' : festival === 'Makar Sankranti' ? 'sankranti' : festival === 'Christmas' ? 'christmas' : festival === 'Maha Shivratri' ? 'mahashivratri' : festival === 'Ram Navami' ? 'ramnavami' : festival === 'Navratri' ? 'navratri' : festival === 'Raksha Bandhan' ? 'rakshabandhan' : festival === 'Holi' ? 'holi' : festival === 'New Year' ? 'newyear' : 'other'}>
             <div className="festival-showcase-inner">
               <div className="festival-showcase-heading">
                 <p className="festival-eyebrow">Festival special</p>
