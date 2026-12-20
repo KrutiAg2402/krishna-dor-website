@@ -104,19 +104,28 @@ export default function Admin() {
       setStatus(connected ? 'Changes are ready to publish to GitHub.' : 'Changes are local. Connect GitHub to publish them directly.')
     } catch (reason) { setError(reason.message) }
   }
+  const downloadFile = (filename, value) => {
+    const blob = new Blob([JSON.stringify(value, null, 2) + '\n'], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = filename
+    link.click()
+    URL.revokeObjectURL(url)
+  }
   const download = () => {
     try {
       const clean = validateCatalogue(products)
-      const blob = new Blob([JSON.stringify(clean, null, 2) + '\n'], { type: 'application/json' })
-      const url = URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = 'products.json'
-      link.click()
-      URL.revokeObjectURL(url)
-      setStatus('products.json downloaded. Replace public/products.json in GitHub and commit the change.')
+      downloadFile('products.json', clean)
+      setStatus('products.json downloaded.')
       setError('')
     } catch (reason) { setError(reason.message) }
+  }
+  const downloadSettings = () => {
+    if (!homepageFestivals.length) { setError('Select at least one homepage festival before downloading site settings.'); return }
+    downloadFile('site-settings.json', { homepageFestivals })
+    setStatus('site-settings.json downloaded.')
+    setError('')
   }
   const importFile = async (file) => {
     if (!file) return
@@ -130,7 +139,7 @@ export default function Admin() {
     setStatus(connected ? 'Product removed locally. Publish to GitHub to commit the deletion.' : 'Product removed locally. Connect GitHub to publish the deletion.')
   }
   return <main className="min-h-screen bg-[#fffaf2] text-[#25423b]">
-    <header className="border-b border-[#d9c39c] bg-[#fffdf8]"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5"><div><a href="/" className="inline-flex items-center gap-2 text-sm text-[#98652b]"><ArrowLeft size={16}/> Storefront</a><h1 className="mt-2 font-serif text-3xl text-[#084b45] sm:text-4xl">Krishna Dor · Product dashboard</h1><p className="mt-1 text-sm text-[#62665d]">Manage catalogue details and export your product JSON.</p></div><div className="flex flex-wrap gap-2"><button onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-2 rounded-lg border border-[#b99a6a] px-4 py-3 text-sm font-semibold"><FileUp size={17}/> Import JSON</button><input ref={fileRef} type="file" accept=".json,application/json" className="hidden" onChange={(event) => importFile(event.target.files?.[0])}/><button onClick={download} className="inline-flex items-center gap-2 rounded-lg bg-[#084b45] px-4 py-3 text-sm font-semibold text-white"><Download size={17}/> Download JSON</button></div></div></header>
+    <header className="border-b border-[#d9c39c] bg-[#fffdf8]"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5"><div><a href="/" className="inline-flex items-center gap-2 text-sm text-[#98652b]"><ArrowLeft size={16}/> Storefront</a><h1 className="mt-2 font-serif text-3xl text-[#084b45] sm:text-4xl">Krishna Dor · Product dashboard</h1><p className="mt-1 text-sm text-[#62665d]">Manage products, homepage festivals, and download your site JSON files.</p></div><div className="flex flex-wrap gap-2"><button onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-2 rounded-lg border border-[#b99a6a] px-4 py-3 text-sm font-semibold"><FileUp size={17}/> Import JSON</button><input ref={fileRef} type="file" accept=".json,application/json" className="hidden" onChange={(event) => importFile(event.target.files?.[0])}/><button onClick={download} className="inline-flex items-center gap-2 rounded-lg bg-[#084b45] px-4 py-3 text-sm font-semibold text-white"><Download size={17}/> Products JSON</button><button onClick={downloadSettings} className="inline-flex items-center gap-2 rounded-lg border border-[#b99a6a] px-4 py-3 text-sm font-semibold"><Download size={17}/> Site settings JSON</button></div></div></header>
     <div className="mx-auto max-w-6xl px-5 py-6">
       <section className="mb-6 rounded-xl border border-[#d9c39c] bg-[#f5ecdc] p-4 text-sm leading-6"><b>GitHub publishing:</b> create a fine-grained personal access token restricted to this repository, with Contents: Read and write. Paste it below to load and publish the catalogue directly. The token is kept only in this page's memory and is never saved to localStorage or committed. Anyone who can access this dashboard while your token is active could use its repository write access; sign out and close the page when finished. Product photos are still added to GitHub separately.</section>
       {error && <p role="alert" className="mb-4 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
