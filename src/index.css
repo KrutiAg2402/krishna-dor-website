@@ -640,15 +640,19 @@ footer { background: #fffaf2; }
 }
 .festival-dots {
   position: absolute;
-  right: 0;
-  top: 22px;
+  left: 50%;
+  bottom: 16px;
+  top: auto;
+  right: auto;
   display: flex;
   align-items: center;
   gap: 9px;
   padding: 8px 12px;
   border: 1px solid rgba(164,119,55,.25);
   border-radius: 30px;
-  background: rgba(255,253,248,.88);
+  background: rgba(255,253,248,.92);
+  transform: translateX(-50%);
+  box-shadow: 0 5px 20px rgba(73,55,31,.10);
 }
 .festival-dots button {
   width: 8px;
@@ -662,18 +666,18 @@ footer { background: #fffaf2; }
   background: #084b45;
 }
 @keyframes festival-slide-in-right {
-  from { opacity: .45; transform: translateX(52px); }
+  from { opacity: .25; transform: translateX(34px); }
   to { opacity: 1; transform: translateX(0); }
 }
 @keyframes festival-slide-in-left {
-  from { opacity: .45; transform: translateX(-52px); }
+  from { opacity: .25; transform: translateX(-34px); }
   to { opacity: 1; transform: translateX(0); }
 }
 .festival-showcase[data-festival="sankranti"] .festival-showcase-inner {
-  animation: festival-slide-in-left .48s cubic-bezier(.22,.7,.25,1) both;
+  animation: festival-slide-in-left .72s cubic-bezier(.22,.75,.2,1) both;
 }
 .festival-showcase[data-festival="republic"] .festival-showcase-inner {
-  animation: festival-slide-in-right .48s cubic-bezier(.22,.7,.25,1) both;
+  animation: festival-slide-in-right .72s cubic-bezier(.22,.75,.2,1) both;
 }
 @media (max-width: 760px) {
   .festival-showcase { min-height: auto; background-position: center top; }
@@ -682,7 +686,7 @@ footer { background: #fffaf2; }
   .festival-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; margin-top: 26px; }
   .festival-showcase-card article > button:first-child > span:first-child { max-height: 250px; border-radius: 16px; }
   .festival-showcase-card article > button:first-child > span:nth-child(3) { font-size: 23px; }
-  .festival-dots { top: 12px; right: 0; }
+  .festival-dots { top: auto; bottom: 10px; left: 50%; right: auto; }
   .festival-showcase-link { margin-top: 32px; }
 }
 @media (max-width: 420px) {
