@@ -747,3 +747,37 @@ footer { background: #fffaf2; }
     background: linear-gradient(180deg, rgba(255,248,237,.98) 0%, rgba(255,248,237,.9) 43%, rgba(255,248,237,.12) 75%, transparent 100%);
   }
 }
+
+
+/* Krishna Dor ownership watermark on displayed product photography */
+.kd-watermarked-image {
+  position: relative;
+  isolation: isolate;
+}
+.kd-watermarked-image::after {
+  content: "Krishna Dor";
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 4px;
+  background: rgba(20,49,42,.34);
+  color: rgba(255,255,255,.88);
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px rgba(0,0,0,.5);
+  pointer-events: none;
+}
+.kd-watermarked-contain::after {
+  right: 18px;
+  bottom: 18px;
+}
+.kd-watermarked-image img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
