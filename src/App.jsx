@@ -123,7 +123,7 @@ function App() {
     fetch('/products.json', { cache: 'no-cache' }).then((response) => { if (!response.ok) throw new Error('Could not load the product catalogue'); return response.json() }).then((data) => { if (!Array.isArray(data)) throw new Error('Product catalogue must be a JSON array'); if (active) setProducts(data) }).catch((error) => { if (active) setCatalogueError(error.message) })
     return () => { active = false }
   }, [])
-  const [filter, setFilter] = useState('all')
+  const [filter, setFilter] = useState('laddu')
   const [showAllDesigns, setShowAllDesigns] = useState(false)
   const banner = 0
   const [festivalBanner, setFestivalBanner] = useState(0)
