@@ -12,7 +12,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-2",
@@ -27,7 +28,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-3",
@@ -42,7 +44,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-4",
@@ -58,7 +61,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-5",
@@ -72,7 +76,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-6",
@@ -87,7 +92,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-7",
@@ -102,7 +108,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-8",
@@ -116,7 +123,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-9",
@@ -131,7 +139,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-10",
@@ -146,7 +155,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-11",
@@ -161,7 +171,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-12",
@@ -176,7 +187,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-13",
@@ -191,7 +203,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-14",
@@ -205,7 +218,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-15",
@@ -219,7 +233,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-16",
@@ -235,7 +250,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-17",
@@ -250,7 +266,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-18",
@@ -266,7 +283,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-19",
@@ -280,7 +298,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-20",
@@ -294,7 +313,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-21",
@@ -308,7 +328,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-22",
@@ -322,7 +343,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-23",
@@ -336,7 +358,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-24",
@@ -350,7 +373,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-25",
@@ -364,7 +388,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-26",
@@ -378,7 +403,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-27",
@@ -392,7 +418,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-28",
@@ -406,7 +433,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-29",
@@ -420,7 +448,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-30",
@@ -434,7 +463,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-31",
@@ -448,7 +478,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-32",
@@ -462,7 +493,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-33",
@@ -476,7 +508,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-34",
@@ -490,7 +523,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "pos-35",
@@ -504,7 +538,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-1",
@@ -519,7 +554,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-2",
@@ -534,7 +570,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-3",
@@ -548,7 +585,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-4",
@@ -562,7 +600,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-5",
@@ -576,7 +615,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-6",
@@ -591,7 +631,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-7",
@@ -605,7 +646,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-8",
@@ -619,7 +661,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-9",
@@ -633,7 +676,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-10",
@@ -647,7 +691,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "mpos-11",
@@ -661,7 +706,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "jjpos-1",
@@ -675,7 +721,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "jjpos-2",
@@ -691,7 +738,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "tmpos-1",
@@ -705,7 +753,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "tmpos-2",
@@ -719,7 +768,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "tmpos-3",
@@ -733,7 +783,8 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   },
   {
     "id": "tmpos-4",
@@ -747,6 +798,7 @@
     "price": null,
     "available": true,
     "featured": false,
-    "tags": []
+    "tags": [],
+    "festival": ""
   }
 ]
