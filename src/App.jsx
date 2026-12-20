@@ -125,7 +125,7 @@ function App() {
   }, [])
   const [filter, setFilter] = useState('all')
   const [showAllDesigns, setShowAllDesigns] = useState(false)
-  const [banner, setBanner] = useState(0)
+  const banner = 0
   const [festivalBanner, setFestivalBanner] = useState(0)
   const [saved, setSaved] = useState(() => { try { return new Set(JSON.parse(localStorage.getItem('kd-saved') || '[]')) } catch { return new Set() } })
   const [bag, setBag] = useState(readBag)
@@ -190,11 +190,6 @@ function App() {
         <button onClick={() => openProduct(slide.item)} className="mock-hero-spot" aria-label={'View ' + slide.item.name}>
           <span>View {slide.item.name}<ArrowRight size={16}/></span>
         </button>
-        <div className="mock-hero-controls" role="group" aria-label="Choose a banner">
-          <button onClick={() => setBanner((x) => (x + 2) % 3)} aria-label="Previous banner"><ChevronLeft size={18}/></button>
-          {slides.map((s, i) => <button key={s.label} onClick={() => setBanner(i)} aria-label={'Show banner ' + s.label} aria-pressed={banner === i} className={banner === i ? 'active' : ''}/>)}
-          <button onClick={() => setBanner((x) => (x + 1) % 3)} aria-label="Next banner"><ChevronRight size={18}/></button>
-        </div>
       </section>
       <div className="h-3 border-y border-[#b98740]/40 bg-[#efe3ce]"/>
       <section id="sankranti" className="festival-section scroll-mt-20">
