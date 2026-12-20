@@ -816,3 +816,16 @@ footer { background: #fffaf2; }
     align-items: center;
   }
 }
+
+
+/* Keep the uploaded hero artwork at its original brightness */
+.mock-hero-shade {
+  display: none !important;
+  opacity: 0 !important;
+  background: transparent !important;
+}
+.mock-hero::before,
+.mock-hero::after {
+  opacity: 1 !important;
+  background: transparent !important;
+}
