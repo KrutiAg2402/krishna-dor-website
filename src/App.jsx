@@ -177,7 +177,6 @@ function App() {
     {menu && <Modal close={() => setMenu(false)} className="max-w-md"><div className="p-7"><div className="mb-5 flex items-center justify-between"><h2 className="font-serif text-3xl text-[#0a4743]">Krishna Dor</h2><SmallButton label="Close menu" onClick={() => setMenu(false)}><X/></SmallButton></div>{[['sankranti','Makar Sankranti'],['shop','Collection'],['story','Our story']].map(([id, label]) => <button key={id} onClick={() => go(id)} className="block w-full border-b border-[#e4dac9] py-4 text-left font-serif text-2xl">{label}</button>)}<button onClick={() => { setMenu(false); how() }} className="block w-full py-4 text-left font-serif text-2xl">How to order</button></div></Modal>}
     <main id="home">
       <section className="mock-hero" aria-label="Featured collections">
-        <img className="mock-hero-image" src={slide.item.images[0]} alt="" aria-hidden="true"/>
         <div className="mock-hero-shade" aria-hidden="true"/>
         <div className="mock-hero-ornament" aria-hidden="true"/>
         <div className="mock-hero-copy">
@@ -187,9 +186,6 @@ function App() {
           <button onClick={() => go(slide.target)} className="mock-primary-button">{slide.action}<ArrowRight size={19}/></button>
           <div className="mock-hero-values"><span>♡ Made by hand</span><span>✦ Made with bhakti</span></div>
         </div>
-        <button onClick={() => openProduct(slide.item)} className="mock-hero-spot" aria-label={'View ' + slide.item.name}>
-          <span>View {slide.item.name}<ArrowRight size={16}/></span>
-        </button>
       </section>
       <div className="h-3 border-y border-[#b98740]/40 bg-[#efe3ce]"/>
       <section id="sankranti" className="festival-section scroll-mt-20">
